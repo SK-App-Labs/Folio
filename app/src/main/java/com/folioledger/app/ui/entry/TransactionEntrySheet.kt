@@ -67,12 +67,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.folioledger.app.R
 import com.folioledger.app.data.notification.DailyLogReminderScheduler
 import com.folioledger.app.data.notification.FolioNotificationManager
 import com.folioledger.app.domain.model.AccountGroup
@@ -234,8 +236,8 @@ fun TransactionEntrySheet(
     if (showDiscardChangesDialog) {
         AlertDialog(
             onDismissRequest = { showDiscardChangesDialog = false },
-            title = { Text("Discard Unsaved Changes?") },
-            text = { Text("You have unsaved changes on this transaction. Discard them and close?") },
+            title = { Text(stringResource(R.string.entry_discard_title)) },
+            text = { Text(stringResource(R.string.entry_discard_message)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -243,12 +245,12 @@ fun TransactionEntrySheet(
                         onDismiss()
                     },
                 ) {
-                    Text("Discard", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.entry_discard_confirm), color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDiscardChangesDialog = false }) {
-                    Text("Keep Editing")
+                    Text(stringResource(R.string.entry_discard_keep_editing))
                 }
             },
         )
@@ -774,7 +776,7 @@ fun TransactionEntryFormContent(
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Save", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.action_save), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
                 }
 
                 if (uiState.editingTransactionId == 0L) {
@@ -786,7 +788,7 @@ fun TransactionEntryFormContent(
                         enabled = !uiState.isSaving,
                         modifier = Modifier.weight(1f),
                     ) {
-                        Text("Continue", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.entry_action_continue), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
                     }
                 }
             }

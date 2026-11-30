@@ -266,4 +266,34 @@
     <string name="setting_zero_network_footnote">Sono dichiarate solo notifiche locali facoltative e IPC Play Billing (barattolo delle mance) — mai accesso diretto a Internet.</string>
     <string name="setting_zero_network_verify_button">Verifica nelle impostazioni app Android</string>
     <string name="setting_zero_network_open_settings_error">Impossibile aprire le impostazioni Info app di Android</string>
+    <!-- Core Shell, Entry, Accounts, Ledger & Widget Strings -->
+    <string name="toast_recurring_already_logged">Questa spesa ricorrente è già stata registrata.</string>
+    <string name="toast_press_back_again_exit">Premi di nuovo Indietro per uscire</string>
+    <string name="toast_notification_permission_required">Autorizzazione notifiche richiesta per i promemoria</string>
+    <string name="toast_file_sharing_unavailable">Condivisione file non disponibile per questa esportazione</string>
+    <string name="entry_mode_refund">Rimborso</string>
+    <string name="entry_mode_settlement">Saldo</string>
+    <string name="entry_discard_title">Scartare le modifiche non salvate?</string>
+    <string name="entry_discard_message">Hai modifiche non salvate per questa transazione. Scartarle e chiudere?</string>
+    <string name="entry_discard_confirm">Scarta</string>
+    <string name="entry_discard_keep_editing">Continua a modificare</string>
+    <string name="entry_action_continue">Continua</string>
+    <string name="accounts_screen_title">Conti e patrimonio</string>
+    <string name="accounts_add_button">Aggiungi conto</string>
+    <string name="accounts_include_archived">Includi conti archiviati</string>
+    <string name="ledger_viewing_account_format">Conto: %1$s</string>
+    <string name="ledger_balance_prefix">"Saldo: "</string>
+    <string name="ledger_show_all_accounts">Mostra tutti i conti</string>
+    <string name="ledger_financial_year_format">Anno fiscale %1$d (12 mesi)</string>
+    <string name="ledger_month_tx_count_format">%1$s · %2$d op.</string>
+    <string name="widget_quick_add_expense_format">− %1$s</string>
+    <string name="widget_quick_add_income_format">+ %1$s</string>
+    <string name="widget_quick_add_transfer_format">⇄ %1$s</string>
+    <string name="widget_quick_add_unlock_bookmarks">Sblocca Folio per i segnalibri rapidi</string>
+    <string name="widget_quick_add_save_bookmarks">Salva segnalibri in Folio per preset rapidi</string>
+    <string name="widget_safe_to_spend_short">Disponibile</string>
+    <string name="widget_status_demo_format">%1$s · %2$s</string>
+    <string name="widget_cd_unlock_in_folio">Sblocca in Folio</string>
+    <string name="widget_cd_reveal_amounts">Mostra importi</string>
+    <string name="widget_cd_mask_amounts">Nascondi importi</string>
 </resources>

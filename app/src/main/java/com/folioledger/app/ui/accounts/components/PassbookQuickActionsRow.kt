@@ -33,8 +33,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.folioledger.app.R
 import com.folioledger.app.domain.model.AccountGroup
 import com.folioledger.app.domain.model.AccountSummary
 import com.folioledger.app.domain.model.MinorMoney
@@ -71,7 +73,7 @@ fun PassbookQuickActionsRow(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "Settle Bill",
+                            text = stringResource(R.string.cc_action_settle_bill),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                         )
@@ -91,7 +93,7 @@ fun PassbookQuickActionsRow(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "Settle Bill",
+                            text = stringResource(R.string.cc_action_settle_bill),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                         )
@@ -112,7 +114,7 @@ fun PassbookQuickActionsRow(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "Add Expense",
+                        text = stringResource(R.string.shortcut_add_expense_long),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                     )
@@ -179,7 +181,7 @@ fun PassbookQuickActionsRow(
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
-                        text = "Edit Account",
+                        text = stringResource(R.string.cc_action_edit_account),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                     )
@@ -248,7 +250,7 @@ fun PassbookQuickActionsRow(
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
-                        text = "Edit Account",
+                        text = stringResource(R.string.cc_action_edit_account),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                     )

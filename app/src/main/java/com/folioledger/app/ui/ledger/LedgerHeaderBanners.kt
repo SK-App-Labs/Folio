@@ -48,12 +48,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.folioledger.app.R
 import com.folioledger.app.domain.model.AccountSummary
 import com.folioledger.app.domain.model.CategoryNode
 import com.folioledger.app.domain.model.CurrencySpec
@@ -103,7 +105,7 @@ internal fun SelectedAccountScopeBanner(
                 Spacer(modifier = Modifier.width(10.dp))
                 Column {
                     Text(
-                        text = "Viewing Account: ${account.name}",
+                        text = stringResource(R.string.ledger_viewing_account_format, account.name),
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -112,7 +114,7 @@ internal fun SelectedAccountScopeBanner(
                     )
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            text = "Balance: ",
+                            text = stringResource(R.string.ledger_balance_prefix),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -141,7 +143,7 @@ internal fun SelectedAccountScopeBanner(
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
                 ) {
                     Text(
-                        text = "Show All Accounts",
+                        text = stringResource(R.string.ledger_show_all_accounts),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary,
@@ -239,7 +241,7 @@ internal fun SearchAndActiveFilterBanner(
                         },
                         placeholder = {
                             Text(
-                                text = "Search",
+                                text = stringResource(R.string.search_placeholder),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
@@ -342,7 +344,7 @@ internal fun SearchAndActiveFilterBanner(
                         if (TransactionType.EXPENSE in filter.types) {
                             item(key = "type_exp") {
                                 ActiveFilterChipPill(
-                                    label = "Expense",
+                                    label = stringResource(R.string.entry_mode_expense),
                                     onRemove = { onRemoveTypeFilter(TransactionType.EXPENSE) },
                                 )
                             }
@@ -350,7 +352,7 @@ internal fun SearchAndActiveFilterBanner(
                         if (TransactionType.REFUND in filter.types) {
                             item(key = "type_ref") {
                                 ActiveFilterChipPill(
-                                    label = "Refund",
+                                    label = stringResource(R.string.entry_mode_refund),
                                     onRemove = { onRemoveTypeFilter(TransactionType.REFUND) },
                                 )
                             }
@@ -358,7 +360,7 @@ internal fun SearchAndActiveFilterBanner(
                         if (TransactionType.INCOME in filter.types) {
                             item(key = "type_inc") {
                                 ActiveFilterChipPill(
-                                    label = "Income",
+                                    label = stringResource(R.string.entry_mode_income),
                                     onRemove = { onRemoveTypeFilter(TransactionType.INCOME) },
                                 )
                             }

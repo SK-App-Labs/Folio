@@ -266,4 +266,34 @@
     <string name="setting_zero_network_footnote">Hanya notifikasi lokal opsional dan IPC Play Billing (Toples Tip) yang dideklarasikan — tidak pernah akses internet langsung.</string>
     <string name="setting_zero_network_verify_button">Verifikasi di Setelan Aplikasi Android</string>
     <string name="setting_zero_network_open_settings_error">Tidak dapat membuka setelan Info Aplikasi Android</string>
+    <!-- Core Shell, Entry, Accounts, Ledger & Widget Strings -->
+    <string name="toast_recurring_already_logged">Tagihan berulang ini sudah dicatat.</string>
+    <string name="toast_press_back_again_exit">Tekan kembali lagi untuk keluar</string>
+    <string name="toast_notification_permission_required">Izin notifikasi diperlukan untuk pengingat</string>
+    <string name="toast_file_sharing_unavailable">Berbagi file tidak tersedia untuk ekspor ini</string>
+    <string name="entry_mode_refund">Pengembalian</string>
+    <string name="entry_mode_settlement">Pelunasan</string>
+    <string name="entry_discard_title">Buang Perubahan yang Belum Disimpan?</string>
+    <string name="entry_discard_message">Ada perubahan yang belum disimpan pada transaksi ini. Buang dan tutup?</string>
+    <string name="entry_discard_confirm">Buang</string>
+    <string name="entry_discard_keep_editing">Lanjutkan Mengedit</string>
+    <string name="entry_action_continue">Lanjutkan</string>
+    <string name="accounts_screen_title">Akun &amp; Kekayaan Bersih</string>
+    <string name="accounts_add_button">Tambah Akun</string>
+    <string name="accounts_include_archived">Sertakan Akun Diarsipkan</string>
+    <string name="ledger_viewing_account_format">Melihat Akun: %1$s</string>
+    <string name="ledger_balance_prefix">"Saldo: "</string>
+    <string name="ledger_show_all_accounts">Tampilkan Semua Akun</string>
+    <string name="ledger_financial_year_format">Tahun Fiskal %1$d (12 Bulan)</string>
+    <string name="ledger_month_tx_count_format">%1$s · %2$d trans</string>
+    <string name="widget_quick_add_expense_format">− %1$s</string>
+    <string name="widget_quick_add_income_format">+ %1$s</string>
+    <string name="widget_quick_add_transfer_format">⇄ %1$s</string>
+    <string name="widget_quick_add_unlock_bookmarks">Buka kunci Folio untuk bookmark 1-ketuk</string>
+    <string name="widget_quick_add_save_bookmarks">Simpan Bookmark di Folio untuk preset 1-ketuk</string>
+    <string name="widget_safe_to_spend_short">Aman Dibelanjakan</string>
+    <string name="widget_status_demo_format">%1$s · %2$s</string>
+    <string name="widget_cd_unlock_in_folio">Buka kunci di Folio</string>
+    <string name="widget_cd_reveal_amounts">Tampilkan jumlah</string>
+    <string name="widget_cd_mask_amounts">Sembunyikan jumlah</string>
 </resources>

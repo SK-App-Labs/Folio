@@ -266,4 +266,34 @@
     <string name="setting_zero_network_footnote">விருப்பத்தேர்வு உள்ளூர் அறிவிப்புகள் மற்றும் Play Billing IPC (டிப் ஜார்) மட்டுமே அறிவிக்கப்படுகின்றன — நேரடி இணைய அணுகல் ஒருபோதும் இல்லை.</string>
     <string name="setting_zero_network_verify_button">Android ஆப் அமைப்புகளில் சரிபார்க்கவும்</string>
     <string name="setting_zero_network_open_settings_error">Android ஆப் தகவல் அமைப்புகளைத் திறக்க முடியவில்லை</string>
+    <!-- Core Shell, Entry, Accounts, Ledger & Widget Strings -->
+    <string name="toast_recurring_already_logged">இந்த தொடர் பில் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது.</string>
+    <string name="toast_press_back_again_exit">வெளியேற மீண்டும் பின்செல் பொத்தானை அழுத்தவும்</string>
+    <string name="toast_notification_permission_required">நினைவூட்டல்களுக்கு அறிவிப்பு அனுமதி தேவை</string>
+    <string name="toast_file_sharing_unavailable">இந்த ஏற்றுமதிக்கு கோப்பு பகிர்வு கிடைக்கவில்லை</string>
+    <string name="entry_mode_refund">திரும்பப்பெறுதல்</string>
+    <string name="entry_mode_settlement">செட்டில்மென்ட்</string>
+    <string name="entry_discard_title">சேமிக்காத மாற்றங்களை நீக்கவா?</string>
+    <string name="entry_discard_message">இந்த பரிவர்த்தனையில் சேமிக்காத மாற்றங்கள் உள்ளன. நீக்கி மூடவா?</string>
+    <string name="entry_discard_confirm">நீக்கு</string>
+    <string name="entry_discard_keep_editing">தொடர்ந்து திருத்து</string>
+    <string name="entry_action_continue">தொடர்</string>
+    <string name="accounts_screen_title">கணக்குகள் &amp; நிகர மதிப்பு</string>
+    <string name="accounts_add_button">கணக்கு சேர்</string>
+    <string name="accounts_include_archived">காப்பகக் கணக்குகளைச் சேர்</string>
+    <string name="ledger_viewing_account_format">பார்க்கும் கணக்கு: %1$s</string>
+    <string name="ledger_balance_prefix">"இருப்பு: "</string>
+    <string name="ledger_show_all_accounts">அனைத்து கணக்குகளையும் காட்டு</string>
+    <string name="ledger_financial_year_format">%1$d நிதியாண்டு (12 மாதங்கள்)</string>
+    <string name="ledger_month_tx_count_format">%1$s · %2$d பதிவுகள்</string>
+    <string name="widget_quick_add_expense_format">− %1$s</string>
+    <string name="widget_quick_add_income_format">+ %1$s</string>
+    <string name="widget_quick_add_transfer_format">⇄ %1$s</string>
+    <string name="widget_quick_add_unlock_bookmarks">1-தட்டு புக்மார்க்குகளுக்கு Folio-வைத் திறக்கவும்</string>
+    <string name="widget_quick_add_save_bookmarks">1-தட்டு முன்அமைப்புகளுக்கு Folio-வில் சேமிக்கவும்</string>
+    <string name="widget_safe_to_spend_short">செலவிட பாதுகாப்பானது</string>
+    <string name="widget_status_demo_format">%1$s · %2$s</string>
+    <string name="widget_cd_unlock_in_folio">Folio-வில் திறக்கவும்</string>
+    <string name="widget_cd_reveal_amounts">தொகையைக் காட்டு</string>
+    <string name="widget_cd_mask_amounts">தொகையை மறை</string>
 </resources>

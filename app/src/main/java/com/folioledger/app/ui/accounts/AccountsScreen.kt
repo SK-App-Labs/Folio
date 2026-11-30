@@ -44,10 +44,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.folioledger.app.R
 import com.folioledger.app.data.notification.FolioNotificationManager
 import com.folioledger.app.domain.model.AccountGroup
 import com.folioledger.app.domain.model.AccountSummary
@@ -256,7 +258,7 @@ fun AccountsScreen(
                 },
                 dismissButton = {
                     TextButton(onClick = viewModel::cancelPendingDeletion) {
-                        Text("Cancel")
+                        Text(stringResource(R.string.action_cancel))
                     }
                 },
             )
@@ -347,7 +349,7 @@ fun AccountsScreenContent(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Accounts & Net Worth",
+                    text = stringResource(R.string.accounts_screen_title),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -366,12 +368,12 @@ fun AccountsScreenContent(
                 ) {
                     Icon(
                         imageVector = FolioChromeIcons.Add,
-                        contentDescription = "Add Account",
+                        contentDescription = stringResource(R.string.accounts_add_button),
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "Add Account",
+                        text = stringResource(R.string.accounts_add_button),
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
                     )
@@ -444,7 +446,7 @@ fun AccountsScreenContent(
                             .padding(top = 4.dp),
                     ) {
                         Text(
-                            text = "Include Archived Accounts",
+                            text = stringResource(R.string.accounts_include_archived),
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

@@ -95,7 +95,7 @@ internal fun MonthlyLedgerSubTabContent(
 
         item(key = "monthly_year_header") {
             Text(
-                text = "${uiState.activePeriodRange.anchorYear} Financial Year (12 Months)",
+                text = stringResource(R.string.ledger_financial_year_format, uiState.activePeriodRange.anchorYear),
                 style = tabularMoneyStyle(MaterialTheme.typography.titleSmall),
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -180,7 +180,11 @@ internal fun MonthlyLedgerSubTabContent(
                                     }
                                 }
                                 Text(
-                                    text = "${monthItem.periodRange.subtitle} · ${monthItem.transactionCount} trans",
+                                    text = stringResource(
+                                        R.string.ledger_month_tx_count_format,
+                                        monthItem.periodRange.subtitle,
+                                        monthItem.transactionCount,
+                                    ),
                                     style = tabularMoneyStyle(MaterialTheme.typography.labelSmall),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     maxLines = 1,
@@ -345,7 +349,7 @@ internal fun MonthlyLedgerSubTabContent(
                                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
                                 ) {
                                     Text(
-                                        text = "View in Daily →",
+                                        text = stringResource(R.string.ledger_view_in_daily),
                                         style = MaterialTheme.typography.labelMedium,
                                         fontWeight = FontWeight.Bold,
                                     )

@@ -266,4 +266,34 @@
     <string name="setting_zero_network_footnote">केवल वैकल्पिक स्थानीय सूचनाएं और Play Billing IPC (टिप जार) घोषित हैं — कभी भी सीधा इंटरनेट एक्सेस नहीं।</string>
     <string name="setting_zero_network_verify_button">Android ऐप सेटिंग्स में सत्यापित करें</string>
     <string name="setting_zero_network_open_settings_error">Android ऐप जानकारी सेटिंग्स खोलने में असमर्थ</string>
+    <!-- Core Shell, Entry, Accounts, Ledger & Widget Strings -->
+    <string name="toast_recurring_already_logged">यह आवर्ती बिल पहले ही दर्ज किया जा चुका है।</string>
+    <string name="toast_press_back_again_exit">बाहर निकलने के लिए फिर से बैक दबाएं</string>
+    <string name="toast_notification_permission_required">रिमाइंडर के लिए सूचना अनुमति आवश्यक है</string>
+    <string name="toast_file_sharing_unavailable">इस निर्यात के लिए फ़ाइल साझाकरण उपलब्ध नहीं है</string>
+    <string name="entry_mode_refund">रिफंड</string>
+    <string name="entry_mode_settlement">निपटान</string>
+    <string name="entry_discard_title">बिना सहेजे बदलाव हटाएं?</string>
+    <string name="entry_discard_message">इस लेनदेन में बिना सहेजे बदलाव हैं। उन्हें हटाएं और बंद करें?</string>
+    <string name="entry_discard_confirm">हटाएं</string>
+    <string name="entry_discard_keep_editing">संपादन जारी रखें</string>
+    <string name="entry_action_continue">जारी रखें</string>
+    <string name="accounts_screen_title">खाते और कुल संपत्ति</string>
+    <string name="accounts_add_button">खाता जोड़ें</string>
+    <string name="accounts_include_archived">संग्रहीत खाते शामिल करें</string>
+    <string name="ledger_viewing_account_format">खाता: %1$s</string>
+    <string name="ledger_balance_prefix">"शेष: "</string>
+    <string name="ledger_show_all_accounts">सभी खाते दिखाएं</string>
+    <string name="ledger_financial_year_format">%1$d वित्तीय वर्ष (12 माह)</string>
+    <string name="ledger_month_tx_count_format">%1$s · %2$d लेनदेन</string>
+    <string name="widget_quick_add_expense_format">− %1$s</string>
+    <string name="widget_quick_add_income_format">+ %1$s</string>
+    <string name="widget_quick_add_transfer_format">⇄ %1$s</string>
+    <string name="widget_quick_add_unlock_bookmarks">1-टैप बुकमार्क के लिए Folio अनलॉक करें</string>
+    <string name="widget_quick_add_save_bookmarks">1-टैप प्रीसेट के लिए Folio में बुकमार्क सहेजें</string>
+    <string name="widget_safe_to_spend_short">खर्च के लिए सुरक्षित</string>
+    <string name="widget_status_demo_format">%1$s · %2$s</string>
+    <string name="widget_cd_unlock_in_folio">Folio में अनलॉक करें</string>
+    <string name="widget_cd_reveal_amounts">राशि दिखाएं</string>
+    <string name="widget_cd_mask_amounts">राशि छिपाएं</string>
 </resources>

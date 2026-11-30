@@ -266,4 +266,34 @@
     <string name="setting_zero_network_footnote">仅声明了可选的本地通知和 Play Billing IPC（打赏罐）——绝不声明直接互联网访问权限。</string>
     <string name="setting_zero_network_verify_button">在 Android 应用设置中验证</string>
     <string name="setting_zero_network_open_settings_error">无法打开 Android 应用信息设置</string>
+    <!-- Core Shell, Entry, Accounts, Ledger & Widget Strings -->
+    <string name="toast_recurring_already_logged">该周期账单已记录。</string>
+    <string name="toast_press_back_again_exit">再按一次返回键退出</string>
+    <string name="toast_notification_permission_required">提醒功能需要通知权限</string>
+    <string name="toast_file_sharing_unavailable">此导出不支持文件分享</string>
+    <string name="entry_mode_refund">退款</string>
+    <string name="entry_mode_settlement">还款</string>
+    <string name="entry_discard_title">放弃未保存的更改？</string>
+    <string name="entry_discard_message">此交易有未保存的更改。要放弃并关闭吗？</string>
+    <string name="entry_discard_confirm">放弃</string>
+    <string name="entry_discard_keep_editing">继续编辑</string>
+    <string name="entry_action_continue">继续</string>
+    <string name="accounts_screen_title">账户与净资产</string>
+    <string name="accounts_add_button">添加账户</string>
+    <string name="accounts_include_archived">包含已归档账户</string>
+    <string name="ledger_viewing_account_format">当前账户：%1$s</string>
+    <string name="ledger_balance_prefix">"余额： "</string>
+    <string name="ledger_show_all_accounts">显示全部账户</string>
+    <string name="ledger_financial_year_format">%1$d 财年（12个月）</string>
+    <string name="ledger_month_tx_count_format">%1$s · %2$d 笔</string>
+    <string name="widget_quick_add_expense_format">− %1$s</string>
+    <string name="widget_quick_add_income_format">+ %1$s</string>
+    <string name="widget_quick_add_transfer_format">⇄ %1$s</string>
+    <string name="widget_quick_add_unlock_bookmarks">解锁 Folio 以使用一键书签</string>
+    <string name="widget_quick_add_save_bookmarks">在 Folio 中保存书签以一键记账</string>
+    <string name="widget_safe_to_spend_short">可安全支配</string>
+    <string name="widget_status_demo_format">%1$s · %2$s</string>
+    <string name="widget_cd_unlock_in_folio">在 Folio 中解锁</string>
+    <string name="widget_cd_reveal_amounts">显示金额</string>
+    <string name="widget_cd_mask_amounts">隐藏金额</string>
 </resources>

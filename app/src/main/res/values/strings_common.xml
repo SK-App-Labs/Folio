@@ -42,4 +42,34 @@
     <string name="period_filter">Filter Transactions</string>
     <string name="period_filter_active">Filter Transactions, %1$d active</string>
     <string name="period_search">Search Ledger</string>
+    <!-- Core Shell, Entry, Accounts, Ledger & Widget Strings -->
+    <string name="toast_recurring_already_logged">This recurring bill was already logged.</string>
+    <string name="toast_press_back_again_exit">Press back again to exit</string>
+    <string name="toast_notification_permission_required">Notification permission is required for reminders</string>
+    <string name="toast_file_sharing_unavailable">File sharing not available for this export</string>
+    <string name="entry_mode_refund">Refund</string>
+    <string name="entry_mode_settlement">Settlement</string>
+    <string name="entry_discard_title">Discard Unsaved Changes?</string>
+    <string name="entry_discard_message">You have unsaved changes on this transaction. Discard them and close?</string>
+    <string name="entry_discard_confirm">Discard</string>
+    <string name="entry_discard_keep_editing">Keep Editing</string>
+    <string name="entry_action_continue">Continue</string>
+    <string name="accounts_screen_title">Accounts &amp; Net Worth</string>
+    <string name="accounts_add_button">Add Account</string>
+    <string name="accounts_include_archived">Include Archived Accounts</string>
+    <string name="ledger_viewing_account_format">Viewing Account: %1$s</string>
+    <string name="ledger_balance_prefix">"Balance: "</string>
+    <string name="ledger_show_all_accounts">Show All Accounts</string>
+    <string name="ledger_financial_year_format">%1$d Financial Year (12 Months)</string>
+    <string name="ledger_month_tx_count_format">%1$s · %2$d trans</string>
+    <string name="widget_quick_add_expense_format">− %1$s</string>
+    <string name="widget_quick_add_income_format">+ %1$s</string>
+    <string name="widget_quick_add_transfer_format">⇄ %1$s</string>
+    <string name="widget_quick_add_unlock_bookmarks">Unlock Folio for 1-tap bookmarks</string>
+    <string name="widget_quick_add_save_bookmarks">Save Bookmarks in Folio for 1-tap presets</string>
+    <string name="widget_safe_to_spend_short">Safe to Spend</string>
+    <string name="widget_status_demo_format">%1$s · %2$s</string>
+    <string name="widget_cd_unlock_in_folio">Unlock in Folio</string>
+    <string name="widget_cd_reveal_amounts">Reveal amounts</string>
+    <string name="widget_cd_mask_amounts">Mask amounts</string>
 </resources>

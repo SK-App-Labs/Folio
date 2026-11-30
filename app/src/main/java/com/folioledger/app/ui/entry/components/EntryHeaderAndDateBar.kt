@@ -50,6 +50,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -57,6 +58,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.folioledger.app.R
 import com.folioledger.app.domain.model.RepeatFrequency
 import com.folioledger.app.domain.model.TransactionType
 import com.folioledger.app.domain.util.RecurringScheduleCalculator
@@ -89,7 +91,7 @@ internal fun EntryModeSelectorHeader(
         ) {
             Icon(
                 imageVector = Icons.Filled.Close,
-                contentDescription = "Close Entry Sheet",
+                contentDescription = stringResource(R.string.action_close),
             )
         }
 
@@ -102,10 +104,10 @@ internal fun EntryModeSelectorHeader(
                 .selectableGroup(),
         ) {
             val modes = listOf(
-                TransactionType.EXPENSE to "Expense",
-                TransactionType.INCOME to "Income",
-                TransactionType.TRANSFER to "Transfer",
-                TransactionType.REFUND to "Refund",
+                TransactionType.EXPENSE to stringResource(R.string.entry_mode_expense),
+                TransactionType.INCOME to stringResource(R.string.entry_mode_income),
+                TransactionType.TRANSFER to stringResource(R.string.entry_mode_transfer),
+                TransactionType.REFUND to stringResource(R.string.entry_mode_refund),
             )
             modes.forEachIndexed { index, (type, label) ->
                 val selected = when (type) {
@@ -113,7 +115,7 @@ internal fun EntryModeSelectorHeader(
                     else -> currentMode == type
                 }
                 val effectiveLabel = if (type == TransactionType.TRANSFER && currentMode == TransactionType.CC_SETTLEMENT) {
-                    "Settlement"
+                    stringResource(R.string.entry_mode_settlement)
                 } else {
                     label
                 }

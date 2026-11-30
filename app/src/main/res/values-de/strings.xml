@@ -266,4 +266,34 @@
     <string name="setting_zero_network_footnote">Es sind nur optionale lokale Benachrichtigungen und Play Billing IPC (Trinkgeldkasse) deklariert — niemals direkter Internetzugriff.</string>
     <string name="setting_zero_network_verify_button">In den Android-App-Einstellungen prüfen</string>
     <string name="setting_zero_network_open_settings_error">Android-App-Info-Einstellungen konnten nicht geöffnet werden</string>
+    <!-- Core Shell, Entry, Accounts, Ledger & Widget Strings -->
+    <string name="toast_recurring_already_logged">Diese wiederkehrende Rechnung wurde bereits erfasst.</string>
+    <string name="toast_press_back_again_exit">Zum Beenden erneut Zurück drücken</string>
+    <string name="toast_notification_permission_required">Für Erinnerungen ist die Benachrichtigungsberechtigung erforderlich</string>
+    <string name="toast_file_sharing_unavailable">Dateifreigabe für diesen Export nicht verfügbar</string>
+    <string name="entry_mode_refund">Erstattung</string>
+    <string name="entry_mode_settlement">Abrechnung</string>
+    <string name="entry_discard_title">Ungespeicherte Änderungen verwerfen?</string>
+    <string name="entry_discard_message">Du hast ungespeicherte Änderungen an dieser Buchung. Verwerfen und schließen?</string>
+    <string name="entry_discard_confirm">Verwerfen</string>
+    <string name="entry_discard_keep_editing">Weiter bearbeiten</string>
+    <string name="entry_action_continue">Weiter</string>
+    <string name="accounts_screen_title">Konten &amp; Nettovermögen</string>
+    <string name="accounts_add_button">Konto hinzufügen</string>
+    <string name="accounts_include_archived">Archivierte Konten einbeziehen</string>
+    <string name="ledger_viewing_account_format">Kontoansicht: %1$s</string>
+    <string name="ledger_balance_prefix">"Saldo: "</string>
+    <string name="ledger_show_all_accounts">Alle Konten anzeigen</string>
+    <string name="ledger_financial_year_format">Geschäftsjahr %1$d (12 Monate)</string>
+    <string name="ledger_month_tx_count_format">%1$s · %2$d Buch.</string>
+    <string name="widget_quick_add_expense_format">− %1$s</string>
+    <string name="widget_quick_add_income_format">+ %1$s</string>
+    <string name="widget_quick_add_transfer_format">⇄ %1$s</string>
+    <string name="widget_quick_add_unlock_bookmarks">Folio entsperren für 1-Tap-Lesezeichen</string>
+    <string name="widget_quick_add_save_bookmarks">Lesezeichen in Folio für 1-Tap-Vorlagen speichern</string>
+    <string name="widget_safe_to_spend_short">Frei verfügbar</string>
+    <string name="widget_status_demo_format">%1$s · %2$s</string>
+    <string name="widget_cd_unlock_in_folio">In Folio entsperren</string>
+    <string name="widget_cd_reveal_amounts">Beträge einblenden</string>
+    <string name="widget_cd_mask_amounts">Beträge verbergen</string>
 </resources>

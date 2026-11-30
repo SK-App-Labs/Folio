@@ -98,7 +98,7 @@ class SafeToSpendGlanceWidget : GlanceAppWidget() {
                 safeAmount = prefs[FolioWidgetStateKeys.KEY_SAFE_AMOUNT] ?: "\u2014",
                 isPrivacyLocked = isPrivacyLocked,
                 isMasked = (prefs[FolioWidgetStateKeys.KEY_IS_MASKED] ?: false) || isPrivacyLocked,
-                statusLabel = prefs[FolioWidgetStateKeys.KEY_STATUS_LABEL] ?: "Safe to Spend",
+                statusLabel = prefs[FolioWidgetStateKeys.KEY_STATUS_LABEL] ?: context.getString(R.string.widget_safe_to_spend_short),
                 statusTone = prefs[FolioWidgetStateKeys.KEY_STATUS_TONE] ?: "SAFE",
                 secondarySummary = prefs[FolioWidgetStateKeys.KEY_SECONDARY_SUMMARY] ?: "",
                 nextCardDue = prefs[FolioWidgetStateKeys.KEY_NEXT_CARD_DUE],
@@ -162,7 +162,7 @@ private fun SafeToSpendWidgetBody(
     val isMasked = data.isMasked
     val rawStatusLabel = data.statusLabel
     val rawStatusTone = data.statusTone
-    val statusLabel = if (isMasked) "Safe to Spend" else rawStatusLabel
+    val statusLabel = if (isMasked) context.getString(R.string.widget_safe_to_spend_short) else rawStatusLabel
     val statusTone = if (isMasked) "NEUTRAL" else rawStatusTone
     val secondarySummary = data.secondarySummary
     val nextCardDue = data.nextCardDue
@@ -231,7 +231,11 @@ private fun SafeToSpendWidgetBody(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = if (isDemoMode) "$statusLabel · DEMO" else statusLabel,
+                    text = if (isDemoMode) {
+                        context.getString(R.string.widget_status_demo_format, statusLabel, context.getString(R.string.widget_demo_badge))
+                    } else {
+                        statusLabel
+                    },
                     style = TextStyle(
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium,
@@ -258,11 +262,11 @@ private fun SafeToSpendWidgetBody(
                     Image(
                         provider = ImageProvider(if (isMasked) R.drawable.ic_widget_eye_off else R.drawable.ic_widget_eye),
                         contentDescription = if (isPrivacyLocked) {
-                            "Unlock in Folio"
+                            context.getString(R.string.widget_cd_unlock_in_folio)
                         } else if (isMasked) {
-                            "Reveal amounts"
+                            context.getString(R.string.widget_cd_reveal_amounts)
                         } else {
-                            "Mask amounts"
+                            context.getString(R.string.widget_cd_mask_amounts)
                         },
                         colorFilter = ColorFilter.tint(GlanceTheme.colors.onSurfaceVariant),
                         modifier = GlanceModifier.size(18.dp),
@@ -281,7 +285,7 @@ private fun SafeToSpendWidgetBody(
                 ) {
                     Image(
                         provider = ImageProvider(R.drawable.ic_tile_folio_add),
-                        contentDescription = "New Expense",
+                        contentDescription = context.getString(R.string.shortcut_add_expense_long),
                         colorFilter = ColorFilter.tint(GlanceTheme.colors.primary),
                         modifier = GlanceModifier.size(18.dp),
                     )

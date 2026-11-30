@@ -47,6 +47,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
 import com.folioledger.app.MainActivity
+import com.folioledger.app.R
 import com.folioledger.app.ui.theme.DarkFolioSemanticColors
 import com.folioledger.app.ui.theme.LightFolioSemanticColors
 import com.folioledger.app.ui.theme.resolveFolioGlanceSemanticColor
@@ -260,7 +261,7 @@ private fun QuickAddWidgetBody(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 QuickActionButton(
-                    label = "− Expense",
+                    label = context.getString(R.string.widget_quick_add_expense_format, context.getString(R.string.entry_mode_expense)),
                     intent = expenseIntent,
                     backgroundColor = expenseBg,
                     contentColor = expenseFg,
@@ -271,7 +272,7 @@ private fun QuickAddWidgetBody(
                 Spacer(modifier = GlanceModifier.width(6.dp))
 
                 QuickActionButton(
-                    label = "+ Income",
+                    label = context.getString(R.string.widget_quick_add_income_format, context.getString(R.string.entry_mode_income)),
                     intent = incomeIntent,
                     backgroundColor = incomeBg,
                     contentColor = incomeFg,
@@ -282,7 +283,7 @@ private fun QuickAddWidgetBody(
                 Spacer(modifier = GlanceModifier.width(6.dp))
 
                 QuickActionButton(
-                    label = "⇄ Transfer",
+                    label = context.getString(R.string.widget_quick_add_transfer_format, context.getString(R.string.entry_mode_transfer)),
                     intent = transferIntent,
                     backgroundColor = transferBg,
                     contentColor = transferFg,
@@ -334,9 +335,9 @@ private fun QuickAddWidgetBody(
                     ) {
                         Text(
                             text = if (isPrivacyLocked) {
-                                "Unlock Folio for 1-tap bookmarks"
+                                context.getString(R.string.widget_quick_add_unlock_bookmarks)
                             } else {
-                                "Save Bookmarks in Folio for 1-tap presets"
+                                context.getString(R.string.widget_quick_add_save_bookmarks)
                             },
                             style = TextStyle(
                                 fontSize = 11.sp,

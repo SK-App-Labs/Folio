@@ -116,30 +116,35 @@ enum class FolioMainTab(
     val selectedIcon: ImageVector,
     val unselectedIcon: ImageVector,
     @param:StringRes val labelRes: Int,
+    @param:StringRes val contentDescriptionRes: Int,
 ) {
     TRANSACTIONS(
         label = "Trans.",
         selectedIcon = FolioChromeIcons.ReceiptLongFilled,
         unselectedIcon = FolioChromeIcons.ReceiptLongOutlined,
         labelRes = R.string.nav_tab_transactions,
+        contentDescriptionRes = R.string.cd_nav_transactions,
     ),
     STATS(
         label = "Stats",
         selectedIcon = FolioChromeIcons.PieChartFilled,
         unselectedIcon = FolioChromeIcons.PieChartOutlined,
         labelRes = R.string.nav_tab_stats,
+        contentDescriptionRes = R.string.cd_nav_stats,
     ),
     ACCOUNTS(
         label = "Accounts",
         selectedIcon = FolioChromeIcons.AccountBalanceWalletFilled,
         unselectedIcon = FolioChromeIcons.AccountBalanceWalletOutlined,
         labelRes = R.string.nav_tab_accounts,
+        contentDescriptionRes = R.string.cd_nav_accounts,
     ),
     SETTINGS(
         label = "Settings",
         selectedIcon = FolioChromeIcons.SettingsFilled,
         unselectedIcon = FolioChromeIcons.SettingsOutlined,
         labelRes = R.string.nav_tab_settings,
+        contentDescriptionRes = R.string.cd_nav_settings,
     ),
 }
 
@@ -257,7 +262,7 @@ fun FolioMainShell(
                     expectedDueEpochDay = action.expectedDueEpochDay,
                     onReady = { isEntrySheetOpen = true },
                     onAlreadyLogged = {
-                        Toast.makeText(context, "This recurring bill was already logged.", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, context.getString(R.string.toast_recurring_already_logged), Toast.LENGTH_SHORT).show()
                     },
                 )
                 onNotificationActionConsumed()
@@ -309,7 +314,7 @@ fun FolioMainShell(
                 context.findActivity()?.finish()
             } else {
                 backPressedTime = now
-                Toast.makeText(context, "Press back again to exit", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, context.getString(R.string.toast_press_back_again_exit), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -369,7 +374,7 @@ fun FolioMainShell(
                         icon = {
                             Icon(
                                 imageVector = if (selectedTab == tab) tab.selectedIcon else tab.unselectedIcon,
-                                contentDescription = stringResource(tab.labelRes),
+                                contentDescription = stringResource(tab.contentDescriptionRes),
                             )
                         },
                         label = { Text(text = stringResource(tab.labelRes)) },

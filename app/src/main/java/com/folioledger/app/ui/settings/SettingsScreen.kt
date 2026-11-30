@@ -213,7 +213,7 @@ fun SettingsScreen(
                 "DAILY_LOG" -> viewModel.setDailyLogReminderEnabled(false)
                 "DUE_REMINDERS" -> viewModel.setRemindersEnabled(false)
             }
-            Toast.makeText(context, "Notification permission is required for reminders", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.toast_notification_permission_required), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -302,7 +302,7 @@ fun SettingsScreen(
             if (fileToShare != null) {
                 val result = snackbarHostState.showSnackbar(
                     message = message,
-                    actionLabel = "Share",
+                    actionLabel = context.getString(R.string.action_share),
                     duration = SnackbarDuration.Long,
                 )
                 if (result == SnackbarResult.ActionPerformed) {
@@ -809,7 +809,7 @@ fun SettingsScreen(
                     exportSuccess.file?.let { file ->
                         shareBackupFile(context, file)
                         viewModel.clearLastExportedFileSuccess()
-                    } ?: Toast.makeText(context, "File sharing not available for this export", Toast.LENGTH_SHORT).show()
+                    } ?: Toast.makeText(context, context.getString(R.string.toast_file_sharing_unavailable), Toast.LENGTH_SHORT).show()
                 },
                 onSaveCopyToUri = { file, uri ->
                     viewModel.copyExportedFileToUri(file, uri.toString())
@@ -900,7 +900,7 @@ fun SettingsScreen(
                         onClick = { showDemoModeConfirmDialog = false },
                         enabled = !uiState.isBusyWithFileOperation,
                     ) {
-                        Text("Cancel")
+                        Text(stringResource(R.string.action_cancel))
                     }
                 },
             )

@@ -266,4 +266,34 @@
     <string name="setting_zero_network_footnote">宣言されているのは任意のローカル通知と Play Billing IPC（チップジャー）のみであり、直接のインターネット接続はありません。</string>
     <string name="setting_zero_network_verify_button">Android アプリ設定で確認</string>
     <string name="setting_zero_network_open_settings_error">Android のアプリ情報設定を開けません</string>
+    <!-- Core Shell, Entry, Accounts, Ledger & Widget Strings -->
+    <string name="toast_recurring_already_logged">この定期支払いはすでに記録されています。</string>
+    <string name="toast_press_back_again_exit">終了するにはもう一度戻るを押してください</string>
+    <string name="toast_notification_permission_required">リマインダーには通知権限が必要です</string>
+    <string name="toast_file_sharing_unavailable">このエクスポートではファイル共有を利用できません</string>
+    <string name="entry_mode_refund">返金</string>
+    <string name="entry_mode_settlement">精算</string>
+    <string name="entry_discard_title">未保存の変更を破棄しますか？</string>
+    <string name="entry_discard_message">この取引には未保存の変更があります。破棄して閉じますか？</string>
+    <string name="entry_discard_confirm">破棄</string>
+    <string name="entry_discard_keep_editing">編集を続ける</string>
+    <string name="entry_action_continue">続行</string>
+    <string name="accounts_screen_title">口座と純資産</string>
+    <string name="accounts_add_button">口座を追加</string>
+    <string name="accounts_include_archived">アーカイブ済み口座を含める</string>
+    <string name="ledger_viewing_account_format">表示中の口座: %1$s</string>
+    <string name="ledger_balance_prefix">"残高: "</string>
+    <string name="ledger_show_all_accounts">すべての口座を表示</string>
+    <string name="ledger_financial_year_format">%1$d 会計年度（12か月）</string>
+    <string name="ledger_month_tx_count_format">%1$s · %2$d件</string>
+    <string name="widget_quick_add_expense_format">− %1$s</string>
+    <string name="widget_quick_add_income_format">+ %1$s</string>
+    <string name="widget_quick_add_transfer_format">⇄ %1$s</string>
+    <string name="widget_quick_add_unlock_bookmarks">1タップブックマークにはFolioをロック解除</string>
+    <string name="widget_quick_add_save_bookmarks">Folioにブックマークを保存して1タップ入力</string>
+    <string name="widget_safe_to_spend_short">利用可能額</string>
+    <string name="widget_status_demo_format">%1$s · %2$s</string>
+    <string name="widget_cd_unlock_in_folio">Folioでロック解除</string>
+    <string name="widget_cd_reveal_amounts">金額を表示</string>
+    <string name="widget_cd_mask_amounts">金額を非表示</string>
 </resources>
