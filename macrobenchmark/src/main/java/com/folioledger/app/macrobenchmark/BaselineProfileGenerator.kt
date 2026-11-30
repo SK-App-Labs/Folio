@@ -18,11 +18,9 @@ class BaselineProfileGenerator {
 
     @Test
     fun generateBaselineProfile() {
-        exerciseVersion19Classes()
-
         baselineProfileRule.collect(
             packageName = PACKAGE_NAME,
-            includeInStartupProfile = true,
+            includeInStartupProfile = true
         ) {
             // 1. Cold launch the app
             pressHome()
@@ -32,75 +30,32 @@ class BaselineProfileGenerator {
             device.waitForIdle()
 
             // 3. Dismiss welcome sheet / enter demo mode if present
-            try {
-                device.findObject(By.text("Explore with Demo Data"))?.click()
-                device.waitForIdle()
-                device.findObject(By.text("Preview App with Live Demo Data"))?.click()
-                device.waitForIdle()
-            } catch (_: Throwable) {
-                // Sheet might already be dismissed or not present
-            }
+            device.findObject(By.text("Explore with Demo Data"))?.click()
+            device.waitForIdle()
+            device.findObject(By.text("Preview App with Live Demo Data"))?.click()
+            device.waitForIdle()
 
-            // 4. Perform fling scroll journey on transaction feed safely
-            try {
+            // 4. Perform fling scroll journey on transaction feed
+            val scrollableList = device.findObject(By.scrollable(true))
+            scrollableList?.let {
+                it.setGestureMargin(device.displayWidth / 10)
+                it.fling(Direction.DOWN)
                 device.waitForIdle()
-                val scrollableList = device.findObject(By.scrollable(true))
-                scrollableList?.let {
-                    it.setGestureMargin(device.displayWidth / 10)
-                    it.fling(Direction.DOWN)
-                    device.waitForIdle()
-                    it.fling(Direction.UP)
-                    device.waitForIdle()
-                }
-            } catch (_: Throwable) {
-                // Ignore transient UI stale object exceptions during fling
+                it.fling(Direction.UP)
+                device.waitForIdle()
             }
 
             // 5. Visit Stats tab to compile charts and canvas widgets
-            try {
-                device.findObject(By.text("Stats"))?.click()
-                device.waitForIdle()
-            } catch (_: Throwable) {
-            }
+            device.findObject(By.text("Stats"))?.click()
+            device.waitForIdle()
 
             // 6. Visit Accounts tab to compile passbook hero cards
-            try {
-                device.findObject(By.text("Accounts"))?.click()
-                device.waitForIdle()
-            } catch (_: Throwable) {
-            }
+            device.findObject(By.text("Accounts"))?.click()
+            device.waitForIdle()
 
-            // 7. Visit Settings tab to compile settings, backup, reminder & tip jar views
-            try {
-                device.findObject(By.text("Settings"))?.click()
-                device.waitForIdle()
-            } catch (_: Throwable) {
-            }
-
-            // 8. Return to Transactions tab
-            try {
-                device.findObject(By.text("Trans."))?.click()
-                device.waitForIdle()
-            } catch (_: Throwable) {
-            }
-        }
-    }
-
-    private fun exerciseVersion19Classes() {
-        try {
-            Class.forName("com.folioledger.app.data.backup.SafBackupMirrorEngine")
-            Class.forName("com.folioledger.app.data.backup.SafBackupMirrorScheduler")
-            Class.forName("com.folioledger.app.data.backup.SafBackupMirrorWorker")
-            Class.forName("com.folioledger.app.data.notification.DailyLogReminderActionReceiver")
-            Class.forName("com.folioledger.app.data.notification.DailyLogReminderScheduler")
-            Class.forName("com.folioledger.app.data.notification.DailyLogReminderWorker")
-            Class.forName("com.folioledger.app.domain.util.DailyLogReminderCalculator")
-            Class.forName("com.folioledger.app.domain.util.BudgetWindowAndRolloverCalculator")
-            Class.forName("com.folioledger.app.domain.util.CompetitorCsvParser")
-            Class.forName("com.folioledger.app.ui.settings.sheets.TipJarBottomSheet")
-            Class.forName("com.folioledger.app.ui.settings.sheets.DailyLogReminderBottomSheet")
-        } catch (_: Throwable) {
-            // Best-effort class reference preloading
+            // 7. Return to Transactions tab
+            device.findObject(By.text("Trans."))?.click()
+            device.waitForIdle()
         }
     }
 
