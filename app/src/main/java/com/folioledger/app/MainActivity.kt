@@ -314,45 +314,59 @@ class MainActivity : FragmentActivity() {
         var lastResolvedThemeMode = "SYSTEM"
 
         splashScreen.setOnExitAnimationListener { splashViewProvider ->
-            val splashView = splashViewProvider.view
-            val iconView = runCatching { splashViewProvider.iconView }.getOrNull()
+            fun applySystemBarAppearance() {
+                if (isFinishing || isDestroyed) return
+                runCatching {
+                    val systemDark = (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES
+                    val isDarkActive = when (FolioThemeMode.fromKey(lastResolvedThemeMode)) {
+                        FolioThemeMode.LIGHT,
+                        FolioThemeMode.SEPIA,
+                        -> false
 
-            val animators = buildList {
-                add(ObjectAnimator.ofFloat(splashView, View.ALPHA, 1f, 0f))
-                if (iconView != null) {
-                    add(ObjectAnimator.ofFloat(iconView, View.SCALE_X, 1f, 1.05f))
-                    add(ObjectAnimator.ofFloat(iconView, View.SCALE_Y, 1f, 1.05f))
-                    add(ObjectAnimator.ofFloat(iconView, View.ALPHA, 1f, 0f))
+                        FolioThemeMode.DARK,
+                        FolioThemeMode.AMOLED_BLACK,
+                        FolioThemeMode.SLATE_GRAY,
+                        -> true
+
+                        FolioThemeMode.SYSTEM -> systemDark
+                    }
+                    WindowCompat.getInsetsController(window, window.decorView).apply {
+                        isAppearanceLightStatusBars = !isDarkActive
+                        isAppearanceLightNavigationBars = !isDarkActive
+                    }
                 }
             }
 
-            AnimatorSet().apply {
-                playTogether(animators)
-                duration = 240L
-                interpolator = PathInterpolator(0.2f, 0f, 0f, 1f)
-                addListener(object : AnimatorListenerAdapter() {
-                    override fun onAnimationEnd(animation: Animator) {
-                        splashViewProvider.remove()
-                        val systemDark = (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES
-                        val isDarkActive = when (FolioThemeMode.fromKey(lastResolvedThemeMode)) {
-                            FolioThemeMode.LIGHT,
-                            FolioThemeMode.SEPIA,
-                            -> false
+            val started = runCatching {
+                val splashView = splashViewProvider.view
+                val iconView = runCatching { splashViewProvider.iconView }.getOrNull()
 
-                            FolioThemeMode.DARK,
-                            FolioThemeMode.AMOLED_BLACK,
-                            FolioThemeMode.SLATE_GRAY,
-                            -> true
-
-                            FolioThemeMode.SYSTEM -> systemDark
-                        }
-                        WindowCompat.getInsetsController(window, window.decorView).apply {
-                            isAppearanceLightStatusBars = !isDarkActive
-                            isAppearanceLightNavigationBars = !isDarkActive
-                        }
+                val animators = buildList {
+                    add(ObjectAnimator.ofFloat(splashView, View.ALPHA, 1f, 0f))
+                    if (iconView != null) {
+                        add(ObjectAnimator.ofFloat(iconView, View.SCALE_X, 1f, 1.05f))
+                        add(ObjectAnimator.ofFloat(iconView, View.SCALE_Y, 1f, 1.05f))
+                        add(ObjectAnimator.ofFloat(iconView, View.ALPHA, 1f, 0f))
                     }
-                })
-                start()
+                }
+
+                AnimatorSet().apply {
+                    playTogether(animators)
+                    duration = 240L
+                    interpolator = PathInterpolator(0.2f, 0f, 0f, 1f)
+                    addListener(object : AnimatorListenerAdapter() {
+                        override fun onAnimationEnd(animation: Animator) {
+                            runCatching { splashViewProvider.remove() }
+                            applySystemBarAppearance()
+                        }
+                    })
+                    start()
+                }
+            }.isSuccess
+
+            if (!started) {
+                runCatching { splashViewProvider.remove() }
+                applySystemBarAppearance()
             }
         }
 
