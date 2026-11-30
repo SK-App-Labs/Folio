@@ -73,26 +73,36 @@ Folio is an offline-first personal finance, budgeting, and double-entry ledger a
 
 ## 🔮 Upcoming Feature Milestones
 
-### 1. Loan EMI Auto-Balancing Split & Principal/Interest Tracking
-- `[ ]` **1-Tap Auto-Balancing Loan Transfer Split**:
-  - When transferring from a bank account to an account in `AccountGroup.LOAN`, auto-calculate Principal paydown ($P = E - I$) from entered Interest ($I$), recording both Transfer and Expense atomically.
-- `[ ]` **Amortization Schedule Preview**:
-  - Embedded loan amortization schedule visualizer showing projected payoff dates and cumulative interest savings from extra principal payments.
+### Phase 1: High-Priority Fast Logging & Automation (v1.9.5 / v2.0)
+- `[ ]` **Opt-In On-Device Notification Capture & Pending Inbox** ([#1](https://github.com/SK-App-Labs/Folio/issues/1)): 100% offline `NotificationListenerService` parsing bank/card/UPI payment notifications into a `pending_inbox_entries` Room table with 1-tap Approve/Edit/Dismiss using `PayeeAutofillResolver`.
+- `[ ]` **1-Tap Recurring / Frequent Quick-Log Bar** ([#2](https://github.com/SK-App-Labs/Folio/issues/2) / [#25](https://github.com/SK-App-Labs/Folio/issues/25)): Surfaces top 3–4 micro-expense presets (e.g. "Coffee · ₹150") at the top of `TransactionEntrySheet` with progressive disclosure "More Options" drawer for ultra-fast daily expense logging.
+- `[ ]` **Auto-Balancing Loan / EMI Split & Amortization Tracker** ([#3](https://github.com/SK-App-Labs/Folio/issues/3)): Atomic Principal vs. Interest split ($P = \text{EMI} - \text{Interest}$) on loan transfers with amortization progress and interest saved simulator.
+- `[ ]` **Zero-Pollution "Split with Friends / IOU" Reimbursements** ([#4](https://github.com/SK-App-Labs/Folio/issues/4)): Tag reimbursable portions of shared expenses ("Owed by [Person]") with 1-tap "Mark Settled" that nets incoming funds without inflating Income or distorting category budgets.
+- `[ ]` **1-Tap "Stealth / Discreet Mode" Balance Masking** ([#10](https://github.com/SK-App-Labs/Folio/issues/10)): Header eye toggle icon masking all monetary figures (`••••••`) across accounts and passbooks for discreet logging in public.
+- `[ ]` **Multi-Select Bulk Transaction Actions** ([#7](https://github.com/SK-App-Labs/Folio/issues/7)): Long-press selection mode in Passbook/Search to batch recategorize, batch add/remove tags, batch change account, or batch delete with Room database atomicity.
+- `[ ]` **Smart Search Enhancements & Export Filtered Results** ([#12](https://github.com/SK-App-Labs/Folio/issues/12)): 1-tap export of active search/filter results to CSV or PDF with saved search filter query presets.
 
-### 2. Two-Tier Category Emoji & Custom Icon Resolver ("Infinite Icons")
-- `[ ]` **Tier 1 — Reverse Emoji to Icon Pack Vector Mapping**:
-  - When a user enters or pastes an emoji (e.g. 🍔, ☕, 🚗, ✈️, 🎮) in the Category Editor dialog, perform a reverse lookup to the matching semantic key (`fastfood`, `local_cafe`, `directions_car`, etc.).
-  - Renders the corresponding vector icon in whatever active icon pack is selected (Material Filled, Phosphor Rounded, Lucide Outline).
-- `[ ]` **Tier 2 — Direct Unicode Emoji Fallback**:
-  - If the emoji has no direct vector equivalent (e.g. 🦄, 🛹, 🎸, 🪴, 🍣), store the emoji directly as the category's `iconName`.
-  - Render the full-color Unicode emoji inside the category's tinted badge container using existing `CategoryIconBadge.kt` rendering.
-- `[ ]` **Category Editor Quick-Picker**:
-  - Provide an "Or Enter Any Emoji" input field and quick-picker in `CategoryEditorDialog.kt` alongside the icon grid with real-time preview.
+### Phase 2: Enhanced Analytics, Storage & Workstation Experience (v2.0)
+- `[ ]` **90-Day Projected Cashflow Timeline & Balance Forecast** ([#5](https://github.com/SK-App-Labs/Folio/issues/5)): 30/60/90-day balance forecast line chart projecting recurring bills, card statement dues, and scheduled EMIs forward.
+- `[ ]` **Local-Only Compressed Receipt & Warranty Vault** ([#6](https://github.com/SK-App-Labs/Folio/issues/6)): Attach 1–3 photo receipts via Android Photo Picker, compressed locally to WebP (~80–150 KB) and bundled/restored inside Folio's ZIP backup engine.
+- `[ ]` **Adaptive Tablet / Foldable / Chromebook Two-Pane Layout** ([#8](https://github.com/SK-App-Labs/Folio/issues/8)): `WindowSizeClass` two-pane Master-Detail layout and `NavigationRail` for workstation experience on tablets, foldables, and Chromebooks.
+- `[ ]` **Multi-Page Annual "Year in Review" Executive PDF Report** ([#9](https://github.com/SK-App-Labs/Folio/issues/9)): 12-month Net Worth trajectory, monthly Income vs. Expense bar chart, Savings Rate %, Top 10 Categories & Merchants, and Tax-tagged summary.
+- `[ ]` **Two-Tier Custom Category Icon & Emoji Picker** ([#11](https://github.com/SK-App-Labs/Folio/issues/11)): Category Editor icon picker with reverse emoji-to-vector mapping and direct Unicode emoji badge fallback.
+- `[ ]` **Commas in Amount Entry Fields** ([#15](https://github.com/SK-App-Labs/Folio/issues/15)): Live thousands-separator formatting (`10,00,000` / `1,000,000`) inside amount input fields respecting user's `NumberGroupingSystem`.
+- `[ ]` **Custom Account Rearranging & Re-Ordering** ([#16](https://github.com/SK-App-Labs/Folio/issues/16)): Manual drag-and-drop or custom sort order using existing `sortOrder` column in `AccountEntity`.
+- `[ ]` **Cross-Currency & Multi-Currency Account Transfers** ([#17](https://github.com/SK-App-Labs/Folio/issues/17)): Direct 1-click transfers between accounts of different currencies (e.g. INR → USD) using exchange rate conversions.
 
-### 3. FOSS Product Flavor & F-Droid Reproducible Build Support
-- `[ ]` **`foss` vs. `play` Gradle Product Flavors**:
-  - Decouple proprietary Google Play dependencies (`com.android.billingclient:billing-ktx`) into a `play` flavor while providing a clean `foss` flavor with a mock billing provider.
-- `[ ]` **F-Droid & IzzyOnDroid Compatibility**:
-  - Verify 100% reproducible builds adhering strictly to F-Droid Inclusion Policy (zero proprietary blobs, 100% open source dependencies).
-- `[ ]` **Alternative Supporter Mechanisms**:
-  - Provide offline donation links (e.g. GitHub Sponsors, LiberaPay) in the FOSS build in place of Google Play Billing.
+### Phase 3: Customization, Onboarding & Community Feedback Polish (v2.1+)
+- `[ ]` **Ethical In-App Review Trigger** ([#14](https://github.com/SK-App-Labs/Folio/issues/14)): Non-nagging "Enjoying Folio?" card inside Settings after 14 days and 25+ logged transactions with zero-network safeguards.
+- `[ ]` **12h / 24h Time Format Preference & System Clock Sync** ([#21](https://github.com/SK-App-Labs/Folio/issues/21)): Time format toggle in Settings → Regional Format with automatic system 24-hour clock sync.
+- `[ ]` **Account Notes & Reference Memo Field** ([#22](https://github.com/SK-App-Labs/Folio/issues/22)): Optional notes/memo field on individual accounts for bank details, routing numbers, or card perks.
+- `[ ]` **In-App Font Size Scaling Preference & Accessibility Audit** ([#23](https://github.com/SK-App-Labs/Folio/issues/23)): In-app font scaling preference and Compose layout audit across 1.0x, 1.3x, and 1.5x Android system font scales.
+- `[ ]` **Opt-In Zero-Amount ($0 / ₹0) Diary & No-Spend Logging** ([#24](https://github.com/SK-App-Labs/Folio/issues/24)): Opt-in setting to allow $0 single entries with a mandatory Note or Payee for diary and no-spend tracking.
+- `[ ]` **CSV Import & PDF Export Discoverability** ([#26](https://github.com/SK-App-Labs/Folio/issues/26)): Prominent migration CTA on Welcome sheet and Settings for 14 competitor CSV presets and PDF exports.
+- `[ ]` **Contextual Onboarding Guidance & German Localization Polish** ([#27](https://github.com/SK-App-Labs/Folio/issues/27)): Audit `values-de` German financial translations and add contextual info tooltips for advanced accounting terms.
+- `[ ]` **First-Week Local SAF Backup Nudge & Device Migration Guide** ([#28](https://github.com/SK-App-Labs/Folio/issues/28)): Subtle Settings nudge banner after 7 days and in-app migration guide explaining offline ZIP backup restoration.
+- `[ ]` **Direct Editing & Deletion of Valuation Adjustments** ([#18](https://github.com/SK-App-Labs/Folio/issues/18)): Direct editing/deletion of `RECONCILIATION` transactions in Passbook with automatic balance recalculation.
+- `[ ]` **Preference Toggle to Hide Currency Symbols** ([#19](https://github.com/SK-App-Labs/Folio/issues/19)): Option to hide currency symbols (`$`, `₹`, `€`) and display plain formatted numbers across the app.
+- `[ ]` **Distinct Assets vs. Liabilities Account Grouping** ([#20](https://github.com/SK-App-Labs/Folio/issues/20)): Separate Asset accounts (Cash, Bank, Investments) from Liabilities (Credit Cards, Loans) in collapsible sections on the Accounts screen.
+- `[ ]` **Cosmetic Supporter Appreciation Perks** ([#13](https://github.com/SK-App-Labs/Folio/issues/13)): Alternate minimalist launcher icons (`<activity-alias>`), collector accent themes, and custom ledger nameplate on PDF headers for Tip Jar supporters.
+- `[ ]` **FOSS Product Flavor & F-Droid Reproducible Build Support**: Decouple Google Play dependencies into a `play` flavor while providing a clean `foss` flavor for F-Droid / IzzyOnDroid distribution.
