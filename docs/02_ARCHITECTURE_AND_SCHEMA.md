@@ -4,12 +4,12 @@
 Root package: `com.folioledger.app`
 
 - `com.folioledger.app.domain.*` — Pure Kotlin domain models, value classes (`MinorMoney`), enums, use cases (`AccountingRulesEngine`), calculation engines (`domain/util/`), and repository interfaces. Free of Android framework dependencies.
-- `com.folioledger.app.data.*` — Room database (`FolioDatabase`), entities, DAOs, TypeConverters, repository implementations, DataStore preferences (`UserPreferencesDataSource`), Skia PDF exporter (`PdfStatementEngine`), CSV import/export (`CsvExportImportEngine`), and backup engines (`DatabaseBackupEngine`, `AutoBackupManager`).
-- `com.folioledger.app.ui.*` — Jetpack Compose UI, Material 3 design system, ViewModels, and modular bottom sheets/widgets.
-- `com.folioledger.app.di.*` & `com.folioledger.app.navigation.*` — Manual dependency injection container (`AppContainer`), ViewModel factory (`FolioViewModelFactory`), and shell navigation (`FolioMainShell`).
+- `com.folioledger.app.data.*` — Room database (`FolioDatabase`), entities, DAOs, TypeConverters, repository implementations, DataStore preferences (`UserPreferencesDataSource`), Skia PDF exporter (`PdfStatementEngine`), CSV import/export (`CsvExportImportEngine`), backup & crypto engines (`DatabaseBackupEngine`, `AutoBackupManager`, `data.backup` including `BackupCryptoEngine`, `AutoMirrorKeyVault`, `SafBackupMirrorEngine`, `SafBackupMirrorWorker`, `SafBackupMirrorScheduler`), Play Billing binder manager (`data.billing.FolioBillingManager`), demo sandbox (`data.demo.DemoModeManager`, `DemoDataSeeder`), and local WorkManager notification pipeline (`data.notification` including `DailyLogReminder*`, `DueReminders*`, `FolioNotificationManager`).
+- `com.folioledger.app.ui.*` — Jetpack Compose UI, Material 3 Expressive design system, ViewModels, modular bottom sheets, and Jetpack Glance widgets + Quick Settings tile (`ui.widget`: `SafeToSpendGlanceWidget`, `QuickAddGlanceWidget`, `FolioQuickAddTileService`, `FolioWidgetUpdater`).
+- `com.folioledger.app.di.*` & `com.folioledger.app.ui.shell.*` — Manual dependency injection container (`AppContainer`), ViewModel factory (`FolioViewModelFactory`), and adaptive shell navigation (`FolioMainShell`, `FabScrollVisibilityController`).
 
 ## 2. Dependency Injection Strategy
-Folio uses **Manual Constructor DI (`AppContainer` + `FolioViewModelFactory`)** for full compatibility with AGP 9.4+ Built-in Kotlin and fast incremental builds—no Dagger/Hilt or reflection-based DI frameworks are used.
+Folio uses **Manual Constructor DI (`AppContainer` + `FolioViewModelFactory`)** for full compatibility with AGP 9.5.0 Built-in Kotlin and fast incremental builds—no Dagger/Hilt or reflection-based DI frameworks are used.
 
 ## 3. Room SQLite Database Schema (`FolioDatabase`, Version = 6)
 `FolioDatabase` is at **Version 6**, using explicit non-destructive migrations (`MIGRATION_1_2` through `MIGRATION_5_6`) paired with a pre-migration WAL-aware backup guard (`DatabaseBackupManager.createPreMigrationBackup`). Destructive fallback is strictly prohibited.
@@ -149,23 +149,26 @@ To guarantee testability and keep the Android Main Thread unblocked, financial c
 7. `CompetitorCsvParser.kt` — Offline BOM-aware CSV migration across 14 competitor apps
 8. `CreditCardCockpitCalculator.kt` — Single-pass credit card cockpit spend and status pipeline
 9. `CreditCardCycleCalculator.kt` — Billed statement closing vs unbilled cycle window calculation
-10. `DueRemindersEvaluator.kt` — Card bill and recurring commitment due/overdue notification evaluation
-11. `LedgerBucketingCalculator.kt` — Daily/Weekly/Monthly/Calendar ledger grouping
-12. `MerchantAndTagAnalyticsCalculator.kt` — Payee frequency/outlay and tag project netting
-13. `MoneyFormatterAndCalculator.kt` — Minor-unit `BigDecimal` arithmetic, keypad expression parser, and currency formatting
-14. `NetWorthPredictiveCalculator.kt` — Pre-grouped O(1) net worth trajectory trend and emergency runway calculation
-15. `PayeeAutofillResolver.kt` — Deterministic metadata autofill from historical transactions
-16. `PayeeSuggestionEngine.kt` — Prefix/word-boundary/substring payee ranking
-17. `RecurringBurdenCalculator.kt` — Monthly fixed commitment burden calculation
-18. `RecurringScheduleCalculator.kt` — Recurrence frequency next-occurrence projection
-19. `SafeToSpendCalculator.kt` — Discretionary cash and 14-day overdraft radar
-20. `SavingsGoalCalculator.kt` — Wealth vault and surplus progress calculations
-21. `StatsPeriodCalculator.kt` — Financial period stepping with clamped month boundaries
-22. `TagDateSpanFormatter.kt` — Trip & event active date span formatting
-23. `TransactionEntryRulesEngine.kt` — Split transaction validation and installment preview schedules
-24. `WidgetSnapshotBuilder.kt` — Glance home-screen widget snapshot projection
+10. `CurrencyDisplayPolicy.kt` — Opt-in primary currency symbol hiding vs. foreign currency rules
+11. `DailyLogReminderCalculator.kt` — Daily log reminder weekday bitmask, windowing, and snooze collision rules
+12. `DueRemindersEvaluator.kt` — Card bill and recurring commitment due/overdue notification evaluation
+13. `LedgerBucketingCalculator.kt` — Daily/Weekly/Monthly/Calendar ledger grouping
+14. `MerchantAndTagAnalyticsCalculator.kt` — Payee frequency/outlay and tag project netting
+15. `MoneyFormatterAndCalculator.kt` — Minor-unit `BigDecimal` arithmetic, keypad expression parser, and currency formatting
+16. `NetWorthPredictiveCalculator.kt` — Pre-grouped O(1) net worth trajectory trend and emergency runway calculation
+17. `PayeeAutofillResolver.kt` — Deterministic metadata autofill from historical transactions
+18. `PayeeSuggestionEngine.kt` — Prefix/word-boundary/substring payee ranking
+19. `RecurringBurdenCalculator.kt` — Monthly fixed commitment burden calculation
+20. `RecurringScheduleCalculator.kt` — Recurrence frequency next-occurrence projection
+21. `SafeToSpendCalculator.kt` — Discretionary cash and 14-day overdraft radar
+22. `SavingsGoalCalculator.kt` — Wealth vault and surplus progress calculations
+23. `StatsPeriodCalculator.kt` — Financial period stepping with clamped month boundaries
+24. `TagDateSpanFormatter.kt` — Trip & event active date span formatting
+25. `TransactionEntryRulesEngine.kt` — Split transaction validation and installment preview schedules
+26. `WidgetSnapshotBuilder.kt` — Glance home-screen widget snapshot projection
+27. `ZeroNetworkAuditEvaluator.kt` — Runtime `PackageManager` zero-network permission audit evaluator
 
-All domain, data, and UI ViewModel logic is backed by **57 unit test suites (596 tests)** under `app/src/test/java/com/folioledger/app/`.
+All domain, data, and UI ViewModel logic is backed by **69 test files/suites (764 tests)** under `app/src/test/java/com/folioledger/app/`.
 
 ## 5. Interactive Demo Mode & Auto-Stash Sandbox Architecture
 - **Express Onboarding (`WelcomeExpressBottomSheet`)**: Allows first-time users to select primary currency, number grouping system (`International` vs `Indian`), and immediately preview Folio with sample data or start fresh.

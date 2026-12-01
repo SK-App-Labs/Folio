@@ -1,4 +1,4 @@
-# Changelog
+ # Changelog
 
 All notable changes to the Folio Android project are documented in this file.
 
@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
-## [1.9.0] - Unreleased
+## [1.9.0] - 2026-12-01
 ### Added
 - **Multi-Cadence & Rollover Budgets (`BudgetPeriodType`, `BudgetWindowAndRolloverCalculator`, Room v6 Migration, `BudgetEditorBottomSheet`, `BudgetsSubTabContent`)**:
   - Implemented flexible multi-cadence budgets supporting Weekly, Bi-Weekly, Monthly, Quarterly, Annual, and Custom Date Range cycles.
@@ -40,7 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Added Material 3 `MigrateFromAppBottomSheet` accessible from `SpreadsheetsBottomSheet` with format hints for each app.
   - Enhanced `ImportCsvPreviewDialog` with interactive format selector dropdown and metrics for consolidated transfers and skipped scheduled rows.
 
-- **Jetpack Glance Home Screen Widgets (v1.1.1) & Android Quick Settings Tile (`QuickAddGlanceWidget`, `SafeToSpendGlanceWidget`, `FolioQuickAddTileService`, `FolioWidgetUpdater`, `WidgetSnapshotBuilder`)**:
+- **Jetpack Glance Home Screen Widgets (v1.2.0) & Android Quick Settings Tile (`QuickAddGlanceWidget`, `SafeToSpendGlanceWidget`, `FolioQuickAddTileService`, `FolioWidgetUpdater`, `WidgetSnapshotBuilder`)**:
   - Implemented 100% offline, zero-network Glance AppWidgets with zero polling wakeups (`updatePeriodMillis="0"`), driven exclusively by event-based invalidation from Room's `InvalidationTracker.Observer`, user preferences changes, and `DueRemindersWorker`.
   - Added **Folio Quick-Add Strip Widget** (4×1 compact & 4×2 expanded):
     - Instant 1-tap launchers for `− Expense`, `+ Income`, and `⇄ Transfer` with unique PendingIntent identifiers to eliminate deep-link collision.
@@ -138,7 +138,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Updated Tip Jar copy to detail voluntary patron support for independent, privacy-first, offline-first development.
   - Decoupled local Supporter Badge display from Google Play purchase ownership so early users who unlocked badges in pre-v1.9 builds retain their badge while still being able to leave voluntary Google Play tips on any unpurchased tier.
   - Stored supporter status using permanent SKU IDs (`newTier.skuId`, e.g. `folio_tip_patron`) in DataStore preferences rather than localized display titles.
-  - Bumped release `versionCode` to `12` (`versionName = "1.9.0"`).
+  - Bumped release `versionCode` to `13` (`versionName = "1.9.0"`).
+
+- **13-Locale UI Internationalization Parity & Material 3 Expressive Polish (`FolioMainShell`, `AccountsScreen`, `LedgerHeaderBanners`, `MonthlyLedgerSubTab`, `TransactionEntrySheet`, `EntryHeaderAndDateBar`, `SettingsScreen`, `QuickAddGlanceWidget`, `SafeToSpendGlanceWidget`, `values*/`)**:
+  - Replaced hardcoded English UI literals and toast messages across shell tabs, accounts, transaction entry modes, ledger banners, settings, and Glance widgets with localized `stringResource(...)` / `context.getString(...)` lookups backed by translated strings across all 13 resource locales.
+
+- **Splash Screen Hardening & Release Baseline Profiles (`MainActivity.kt`, `libs.versions.toml`, `baseline-prof.txt`, `startup-prof.txt`)**:
+  - Upgraded `androidx-core-splashscreen` to `1.2.0` and hardened `MainActivity` splash exit animations to a defensive `240ms` fade and subtle `1.05x` icon scale transition with post-exit system bar appearance synchronization.
+  - Regenerated Macrobenchmark release `baseline-prof.txt` and `startup-prof.txt` for v1.9.0 classes.
 
 - **Play Store Metadata & ASO Keyword Optimization (`play_store_metadata/`)**:
   - Refined English and localized Play Store listings with high-volume keywords ("Expense Tracker", "Money Manager", "Budget Planner", "Spending Tracker", "Offline", "Ad-Free").

@@ -58,6 +58,10 @@ enum class CategoryType { INCOME, EXPENSE }
 
 enum class BudgetPeriodType { WEEKLY, BI_WEEKLY, MONTHLY, QUARTERLY, ANNUAL, CUSTOM }
 
+enum class BudgetWindowStatus { UPCOMING, ACTIVE, COMPLETED }
+
+enum class AutoBackupRetention { TEN_SESSIONS, THIRTY_DAYS, NINETY_DAYS }
+
 enum class FiscalYearType { CALENDAR_YEAR, APRIL_FISCAL_YEAR, JULY_FISCAL_YEAR, CUSTOM_RANGE }
 
 enum class RepeatFrequency {
@@ -70,23 +74,30 @@ enum class RepeatFrequency {
 ## 2. Primary Domain Entities (`com.folioledger.app.domain.model`)
 
 ```kotlin
+@Immutable
 data class AccountSummary(
     val id: Long,
     val name: String,
     val groupType: AccountGroup,
     val currencyCode: String,
     val currentBalance: MinorMoney,          // For Credit Card: negative when owing debt
-    val creditLimit: MinorMoney?,
-    val creditCardStatementPayable: MinorMoney?, // Amount due for closed statement cycle
-    val creditCardUnbilledAmount: MinorMoney?,   // Unbilled spend in active cycle
-    val settlementDayOfMonth: Int?,
-    val paymentDueDayOfMonth: Int?,
-    val parentAccountId: Long?,              // Used by DEBIT_CARD
-    val debitCardPeriodSpend: MinorMoney?,   // Current financial month spend via Debit Card
-    val includeInNetWorth: Boolean,
-    val isArchived: Boolean,
-    val colorHex: String,
-    val iconName: String
+    val creditLimit: MinorMoney? = null,
+    val creditCardStatementPayable: MinorMoney? = null,      // Amount due for closed statement cycle
+    val creditCardPriorOverduePayable: MinorMoney? = null,   // Unpaid overdue debt from prior cycles
+    val creditCardUnbilledAmount: MinorMoney? = null,        // Unbilled spend in active cycle
+    val settlementDayOfMonth: Int? = null,
+    val paymentDueDayOfMonth: Int? = null,
+    val parentAccountId: Long? = null,                       // Used by DEBIT_CARD
+    val debitCardPeriodSpend: MinorMoney? = null,            // Current financial month spend via Debit Card
+    val includeInNetWorth: Boolean = true,
+    val isArchived: Boolean = false,
+    val colorHex: String = "#10B981",
+    val iconName: String = "account_balance_wallet",
+    val isPinned: Boolean = false,
+    val sortOrder: Int = 0,
+    val investedPrincipal: MinorMoney? = null,
+    val unrealizedPnl: MinorMoney? = null,
+    val returnPercentage: Float? = null,
 )
 
 data class NetWorthOverview(
@@ -159,16 +170,29 @@ data class CategorySpendStat(
     val transactionCount: Int
 )
 
+@Immutable
 data class BudgetProgress(
     val budgetId: Long,
-    val categoryId: Long?, // null = Overall Monthly Budget
+    val categoryId: Long?, // null = Overall Budget
     val categoryName: String,
+    val customName: String = "",
     val colorHex: String,
-    val limitAmount: MinorMoney,
+    val periodType: BudgetPeriodType = BudgetPeriodType.MONTHLY,
+    val periodStartEpochDay: Long = 0L,
+    val periodEndEpochDay: Long = 0L,
+    val periodLabel: String = "",
+    val windowStatus: BudgetWindowStatus = BudgetWindowStatus.ACTIVE,
+    val baseLimitAmount: MinorMoney = MinorMoney.ZERO,
+    val rolloverAmount: MinorMoney = MinorMoney.ZERO,
+    val limitAmount: MinorMoney,     // Effective limit = baseLimitAmount + rolloverAmount
     val spentAmount: MinorMoney,
-    val remainingAmount: MinorMoney,
+    val remainingAmount: MinorMoney, // Effective limit - spentAmount
     val usagePercentage: Float,
-    val alertThresholdPercent: Int
+    val alertThresholdPercent: Int = 80,
+    val rolloverEnabled: Boolean = false,
+    val rolloverIncludeDeficit: Boolean = false,
+    val startDateEpochDay: Long? = null,
+    val endDateEpochDay: Long? = null,
 )
 
 data class RecurringCommitmentItem(
@@ -189,9 +213,18 @@ data class RecurringCommitmentItem(
     val isActive: Boolean
 )
 
+@Immutable
+data class SecondaryCurrency(
+    val code: String,
+    val exchangeRateToPrimary: Double,
+)
+
+@Immutable
 data class UserPreferences(
     val primaryCurrencyCode: String = "INR",
+    val secondaryCurrencies: List<SecondaryCurrency> = emptyList(),
     val numberGrouping: NumberGroupingSystem = NumberGroupingSystem.INDIAN,
+    val hidePrimaryCurrencySymbol: Boolean = false,
     val monthStartDay: Int = 1,         // 1..28
     val weekStartDayIso: Int = 1,       // 1 = Monday, 7 = Sunday
     val subcategoriesEnabled: Boolean = true,
@@ -200,34 +233,72 @@ data class UserPreferences(
     val dynamicColorEnabled: Boolean = false,
     val accentPalette: String = "EMERALD", // EMERALD, COBALT, INDIGO, PURPLE, ROSE, LIME, CYAN, BRONZE, TEAL, CRIMSON, AMBER, SLATE
     val biometricLockEnabled: Boolean = false,
-    val secondaryCurrencies: List<SecondaryCurrency> = emptyList(),
-    val autoBackupRetentionPolicy: String = "TIERED_30_DAYS",
     val isSupporter: Boolean = false,
-    val supporterTier: String? = null
+    val supporterTier: String? = null,
+    val lastBackupEpochMillis: Long? = null,
+    val autoBackupEnabled: Boolean = true,
+    val autoBackupPublicMirrorEnabled: Boolean = false,
+    val autoBackupRetention: AutoBackupRetention = AutoBackupRetention.THIRTY_DAYS,
+    val cardMilestonesJson: String = "{}",
+    val iconPackTheme: String = "MATERIAL_FILLED",
+    val monthlySavingsTargetMinor: Long = 0L,
+    val savingsGoalsJson: String = "{}",
+    val hasSeenWelcomeSheet: Boolean = false,
+    val isDemoModeActive: Boolean = false,
+    val hasStashedRealLedger: Boolean = false,
+    val remindersEnabled: Boolean = false,
+    val ccReminderLeadDays: Int = 3,
+    val billReminderLeadDays: Int = 1,
+    val reminderHourOfDay: Int = 9,
+    val reminderMinute: Int = 0,
+    val hideAmountsOnLockScreen: Boolean = false,
+    val dailyLogReminderEnabled: Boolean = false,
+    val dailyLogReminderHour: Int = 20,
+    val dailyLogReminderMinute: Int = 30,
+    val dailyLogReminderDaysMask: Int = 0b1111111, // Mon..Sun bitmask
+    val dailyLogReminderSkipIfLoggedToday: Boolean = true,
+    val dailyLogReminderSnoozeMinutes: Int = 60,   // 15, 30, 60, 120
+    val dailyLogReminderMessage: String = "",
+    val safMirrorEnabled: Boolean = false,
+    val safMirrorTreeUri: String? = null,
+    val safMirrorFolderDisplayName: String? = null,
+    val safMirrorEncryptEnabled: Boolean = false,
+    val lastSafMirrorEpochMillis: Long? = null,
+    val safMirrorErrorCode: String? = null,
 )
 ```
 
+> **Note:** Additional modularized domain contracts reside alongside `DomainModels.kt` and `DomainEnumsAndMoney.kt` under `com.folioledger.app.domain.model`: `CsvImportPreset.kt`, `DueReminderModels.kt`, `LedgerDomainModels.kt`, `PassbookDomainModels.kt`, and `StatsAndAnalyticsModels.kt`.
+
 ## 3. Repository Interfaces (`com.folioledger.app.domain.repository`)
 
-- **AccountRepository**: Observe NetWorthOverview, create/update/archive accounts, settle credit card statement.
-- **TransactionRepository**: Observe daily/calendar/weekly/monthly transactions, insert/update/delete single, split, refund, transfer, and installment-plan transactions, search & multi-filter.
+- **AccountRepository**: Observe NetWorthOverview and active accounts (`observeAllAccounts`, `getActiveAccountsSnapshot`), create/update/archive accounts, settle credit card statement.
+- **TransactionRepository**: Observe daily/calendar/weekly/monthly transactions, insert/update/delete single, split, refund, transfer, and installment-plan transactions, search & multi-filter, payee autocomplete suggestions.
 - **CategoryAndTagRepository**: Observe category trees, manage categories, subcategories, tags, and bookmarks.
-- **AnalyticsAndBudgetRepository**: Observe PeriodLedgerSummary, category breakdown stats, 6-month trend bars, note/tag rankings, BudgetProgress, and `observeActiveRecurringCommitments()`.
-- **SettingsAndBackupRepository**: Observe/update UserPreferences, export CSV, create portable .zip backup, restore .zip backup, and configure secondary currencies.
+- **AnalyticsAndBudgetRepository**: Observe PeriodLedgerSummary, category breakdown stats, 6-month trend bars, note/tag rankings, multi-cadence/rollover BudgetProgress, and `observeActiveRecurringCommitments()`.
+- **SettingsAndBackupRepository**: Observe/update UserPreferences, export/import CSV, create/inspect/restore `.zip` and encrypted `.folio` backups, manage SAF auto-mirroring, and control Demo Mode transitions.
 
 ## 4. Demo Mode & Sandbox Contracts (`com.folioledger.app.data.demo`)
 
 ```kotlin
-interface DemoModeManager {
-    val isDemoModeActive: StateFlow<Boolean>
-    suspend fun enterDemoMode()
-    suspend fun exitDemoMode(restoreRealData: Boolean)
+class DemoModeManager(
+    private val context: Context,
+    private val database: FolioDatabase,
+    private val userPreferences: UserPreferencesDataSource,
+    private val backupEngine: DatabaseBackupEngine,
+    private val backupMutex: Mutex = Mutex(),
+) {
+    fun isStashAvailable(): Boolean
+    suspend fun enterDemoMode(primaryCurrencyCode: String? = null): Result<Unit>
+    suspend fun exitDemoMode(): Result<Unit>
 }
 ```
 
+> `UserPreferences.isDemoModeActive` and `UserPreferences.hasStashedRealLedger` expose reactive state via `SettingsAndBackupRepository`.
+
 ## 5. Extracted UI State Models & Domain Models
-- **`AccountsUiModels.kt`**: `PassbookPeriodRange`, `AccountPassbookEntryUiModel`, `AccountPassbookDayGroup`, `AccountPassbookUiModel`, `AccountEditorDialogState`, `SettlementAmountPreset`, `CreditCardSettlementSheetState`, `ReconcileBalanceDialogState`, `AccountsUiState`
-- **`TransactionEntryUiModels.kt`**: `InstallmentPreviewItem`, `SplitValidationSummary`, `SplitLineDraft`, `TransactionEntryUiState`
-- **`SettingsUiModels.kt`**: `CategoryEditorDialogState`, `SettingsUiState`
+- **`AccountsUiModels.kt`**: `AccountEditorDialogState`, `SettlementAmountPreset`, `CreditCardSettlementSheetState`, `ReconcileBalanceDialogState`, `AccountsUiState` (passbook models reside in `domain.model.PassbookDomainModels`)
+- **`TransactionEntryUiModels.kt`**: `SplitLineDraft`, `TransactionEntryUiState` (installment/split domain models reside in `domain.model.DomainModels`)
+- **`SettingsUiModels.kt`**: `CategoryEditorDialogState`, `FileExportSuccessUiModel`, `BackupSnapshotDisplayItem`, `SettingsUiState`
 - **`StatsAndBudgetsUiModels.kt`**: `StatsSubTab`, `BudgetEditorDialogState`, `CategoryDrillDownState`, `StatsAndBudgetsUiState`
 

@@ -21,7 +21,7 @@ Folio is an offline-first personal finance, budgeting, and double-entry ledger a
 
 ### M12: Interactive Demo Mode, Auto-Stash Sandbox & Codebase Modularization (v1.5.0)
 - `[x]` **Express Onboarding**: Welcome sheet for currency discovery, number grouping selection, and 1-tap interactive demo seeding.
-- `[x]` **Headless Demo Sandbox**: `DemoModeManager` & `DemoDataSeeder` with atomic auto-stash to `noBackupFilesDir/demo_stash/pre_demo_real_ledger.zip` and reverse-topological table resets.
+- `[x]` **Headless Demo Sandbox**: `DemoModeManager` & `DemoDataSeeder` with atomic auto-stash to `filesDir/demo_stash/pre_demo_real_ledger.zip` (with `noBackupFilesDir` legacy fallback) and reverse-topological table resets.
 - `[x]` **Architectural Decomposition**: 26-phase modularization of ViewModels, bottom sheets, dialogs, and domain calculators.
 - `[x]` **Zero-Allocation Canvas Charts**: Zero-allocation Compose Canvas rendering for buttery 60/120 FPS UI responsiveness.
 - `[x]` **Comprehensive QA Test Suite**: 240+ passing JVM unit tests covering persistence, demo mode, backup retention, PDF preset resolution, domain calculators, and ViewModels.
@@ -61,13 +61,24 @@ Folio is an offline-first personal finance, budgeting, and double-entry ledger a
 - `[x]` **Safe-to-Spend & Daily Pulse Widget (2×2 & 4×2)**: Live discretionary spending cash, financial status tone (`SAFE`, `WARNING`, `CRITICAL`), liquidity breakdown, and upcoming card due date alerts.
 - `[x]` **Privacy Eye Mask Toggle**: 1-tap interactive balance masking (`ToggleWidgetPrivacyAction`) with instance-level persistence and automatic sync with biometric lock preferences.
 - `[x]` **Android Quick Settings Tile**: System pull-down shade tile (`FolioQuickAddTileService`) for instant transaction logging.
-- `[x]` **Dynamic Theme & Picker Previews**: Day/Night RemoteViews preview layouts for Android 12+ widget picker and runtime theme synchronization with Folio's 6 theme modes and 12 accent palettes.
+- `[x]` **Dynamic Theme & Glance `1.2.0` Previews**: Dedicated Day/Night RemoteViews fallbacks (`previewLayout`), privacy-safe generated `providePreview` compositions (`setWidgetPreviews`), and runtime theme synchronization with Folio's 6 theme modes and 12 accent palettes.
 
 ### M18: Google Play Billing Patron Tip Jar & In-Sheet Purchase Restoration (v1.9.0)
-- `[x]` **Zero-Network In-App Purchases**: Integrates `billing-ktx` client via Android IPC Binder to Google Play Services, preserving release builds with zero internet permissions.
+- `[x]` **Zero-Network In-App Purchases**: Integrates `billing-ktx` (`8.3.0`) client via Android IPC Binder to Google Play Services, preserving release builds with zero internet permissions.
 - `[x]` **Localized Pricing**: Dynamic regional pricing fetched from Google Play cache across 170+ countries.
 - `[x]` **Patron SKUs**: In-app supporter products (`folio_tip_coffee`, `folio_tip_supporter`, `folio_tip_patron`).
 - `[x]` **In-Sheet Purchase Restoration**: "Restore Purchases" action querying Google Play to automatically re-unlock supporter badges on new devices.
+
+### M19: Encrypted `.folio` Backups, SAF Auto-Mirror & Daily Log Reminders (v1.9.0)
+- `[x]` **AES-256-GCM Encrypted `.folio` Backups (`BackupCryptoEngine`)**: Zero-dependency `FOLIOENC` v1 binary envelope with full-header GCM AAD, `PBKDF2WithHmacSHA256` (`310_000` iterations), and strict password validation/zeroization.
+- `[x]` **Zero-Permission SAF Folder Auto-Mirror (`SafBackupMirrorEngine`, `AutoMirrorKeyVault`)**: Atomic `.tmp` staging to user-chosen `OpenDocumentTree` folders with AndroidKeyStore-backed encryption and App Lock privacy gating.
+- `[x]` **Customizable Daily Transaction Log Reminder (`DailyLogReminderWorker`)**: Opt-in local reminder with ISO weekday bitmask, `skipIfLoggedToday` suppression, and background `"Snooze"` presets without opening the app.
+
+### M20: Material 3 Expressive UI, Adaptive Rail, Privacy Audit & Currency Display (v1.9.0)
+- `[x]` **Adaptive Navigation & Material 3 Expressive (`NavigationSuiteScaffold`, `FolioChromeIcons`)**: Responsive `NavigationRail` on screens `>= 600dp`, Material Symbols Rounded chrome icons, connected `ToggleButton` groups, and scroll-aware `64.dp` squircle Add FAB (`FabScrollVisibilityController`).
+- `[x]` **In-App Zero-Network Verification Card (`ZeroNetworkAuditEvaluator`)**: Live runtime `PackageManager` permission check surfaced inside *Settings → Security & Privacy* alongside reorganized 8-card Settings architecture.
+- `[x]` **Preference Toggle to Hide Currency Symbols** ([#19](https://github.com/SK-App-Labs/Folio/issues/19)): Opt-in `hidePrimaryCurrencySymbol` display toggle (`CurrencyDisplayPolicy`) hiding primary currency symbols across screens and widgets while keeping foreign currencies and PDFs explicit.
+- `[x]` **13-Locale UI Parity & Hardening**: Full localization parity across all 13 `values*` bundles, `core-splashscreen` `1.2.0` hardened exit animation, and **69 test files / 764 JVM unit tests**.
 
 ---
 
@@ -75,7 +86,7 @@ Folio is an offline-first personal finance, budgeting, and double-entry ledger a
 
 ### Phase 1: High-Priority Fast Logging & Automation (v1.9.5 / v2.0)
 - `[ ]` **Opt-In On-Device Notification Capture & Pending Inbox** ([#1](https://github.com/SK-App-Labs/Folio/issues/1)): 100% offline `NotificationListenerService` parsing bank/card/UPI payment notifications into a `pending_inbox_entries` Room table with 1-tap Approve/Edit/Dismiss using `PayeeAutofillResolver`.
-- `[ ]` **1-Tap Recurring / Frequent Quick-Log Bar** ([#2](https://github.com/SK-App-Labs/Folio/issues/2) / [#25](https://github.com/SK-App-Labs/Folio/issues/25)): Surfaces top 3–4 micro-expense presets (e.g. "Coffee · ₹150") at the top of `TransactionEntrySheet` with progressive disclosure "More Options" drawer for ultra-fast daily expense logging.
+- `[ ]` **1-Tap Recurring / Frequent Quick-Log Bar** ([#2](https://github.com/SK-App-Labs/Folio/issues/2) / [#25](https://github.com/SK-App-Labs/Folio/issues/25)): Surfaces top 3–4 micro-expense presets (e.g. "Coffee · ₹150") at the top of `TransactionEntrySheet` with progressive disclosure "More Options" drawer for ultra-fast daily expense logging *(Note: 1-tap bookmark presets on the 4×2 Quick-Add home screen widget shipped in v1.9.0)*.
 - `[ ]` **Auto-Balancing Loan / EMI Split & Amortization Tracker** ([#3](https://github.com/SK-App-Labs/Folio/issues/3)): Atomic Principal vs. Interest split ($P = \text{EMI} - \text{Interest}$) on loan transfers with amortization progress and interest saved simulator.
 - `[ ]` **Zero-Pollution "Split with Friends / IOU" Reimbursements** ([#4](https://github.com/SK-App-Labs/Folio/issues/4)): Tag reimbursable portions of shared expenses ("Owed by [Person]") with 1-tap "Mark Settled" that nets incoming funds without inflating Income or distorting category budgets.
 - `[ ]` **1-Tap "Stealth / Discreet Mode" Balance Masking** ([#10](https://github.com/SK-App-Labs/Folio/issues/10)): Header eye toggle icon masking all monetary figures (`••••••`) across accounts and passbooks for discreet logging in public.
@@ -85,7 +96,7 @@ Folio is an offline-first personal finance, budgeting, and double-entry ledger a
 ### Phase 2: Enhanced Analytics, Storage & Workstation Experience (v2.0)
 - `[ ]` **90-Day Projected Cashflow Timeline & Balance Forecast** ([#5](https://github.com/SK-App-Labs/Folio/issues/5)): 30/60/90-day balance forecast line chart projecting recurring bills, card statement dues, and scheduled EMIs forward.
 - `[ ]` **Local-Only Compressed Receipt & Warranty Vault** ([#6](https://github.com/SK-App-Labs/Folio/issues/6)): Attach 1–3 photo receipts via Android Photo Picker, compressed locally to WebP (~80–150 KB) and bundled/restored inside Folio's ZIP backup engine.
-- `[ ]` **Adaptive Tablet / Foldable / Chromebook Two-Pane Layout** ([#8](https://github.com/SK-App-Labs/Folio/issues/8)): `WindowSizeClass` two-pane Master-Detail layout and `NavigationRail` for workstation experience on tablets, foldables, and Chromebooks.
+- `[ ]` **Adaptive Tablet / Foldable / Chromebook Two-Pane Layout** ([#8](https://github.com/SK-App-Labs/Folio/issues/8)): `WindowSizeClass` two-pane Master-Detail layout for workstation experience on tablets, foldables, and Chromebooks *(Note: adaptive `NavigationSuiteScaffold` `NavigationRail` on `>= 600dp` shipped in v1.9.0)*.
 - `[ ]` **Multi-Page Annual "Year in Review" Executive PDF Report** ([#9](https://github.com/SK-App-Labs/Folio/issues/9)): 12-month Net Worth trajectory, monthly Income vs. Expense bar chart, Savings Rate %, Top 10 Categories & Merchants, and Tax-tagged summary.
 - `[ ]` **Two-Tier Custom Category Icon & Emoji Picker** ([#11](https://github.com/SK-App-Labs/Folio/issues/11)): Category Editor icon picker with reverse emoji-to-vector mapping and direct Unicode emoji badge fallback.
 - `[ ]` **Commas in Amount Entry Fields** ([#15](https://github.com/SK-App-Labs/Folio/issues/15)): Live thousands-separator formatting (`10,00,000` / `1,000,000`) inside amount input fields respecting user's `NumberGroupingSystem`.
@@ -102,7 +113,6 @@ Folio is an offline-first personal finance, budgeting, and double-entry ledger a
 - `[ ]` **Contextual Onboarding Guidance & German Localization Polish** ([#27](https://github.com/SK-App-Labs/Folio/issues/27)): Audit `values-de` German financial translations and add contextual info tooltips for advanced accounting terms.
 - `[ ]` **First-Week Local SAF Backup Nudge & Device Migration Guide** ([#28](https://github.com/SK-App-Labs/Folio/issues/28)): Subtle Settings nudge banner after 7 days and in-app migration guide explaining offline ZIP backup restoration.
 - `[ ]` **Direct Editing & Deletion of Valuation Adjustments** ([#18](https://github.com/SK-App-Labs/Folio/issues/18)): Direct editing/deletion of `RECONCILIATION` transactions in Passbook with automatic balance recalculation.
-- `[ ]` **Preference Toggle to Hide Currency Symbols** ([#19](https://github.com/SK-App-Labs/Folio/issues/19)): Option to hide currency symbols (`$`, `₹`, `€`) and display plain formatted numbers across the app.
 - `[ ]` **Distinct Assets vs. Liabilities Account Grouping** ([#20](https://github.com/SK-App-Labs/Folio/issues/20)): Separate Asset accounts (Cash, Bank, Investments) from Liabilities (Credit Cards, Loans) in collapsible sections on the Accounts screen.
 - `[ ]` **Cosmetic Supporter Appreciation Perks** ([#13](https://github.com/SK-App-Labs/Folio/issues/13)): Alternate minimalist launcher icons (`<activity-alias>`), collector accent themes, and custom ledger nameplate on PDF headers for Tip Jar supporters.
 - `[ ]` **FOSS Product Flavor & F-Droid Reproducible Build Support**: Decouple Google Play dependencies into a `play` flavor while providing a clean `foss` flavor for F-Droid / IzzyOnDroid distribution.

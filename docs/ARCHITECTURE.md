@@ -13,13 +13,16 @@ Folio is an offline-first personal finance, budgeting, and double-entry ledger a
 
 | Document | Scope |
 | :--- | :--- |
-| [Accounting & Domain Rules](01_ACCOUNTING_AND_DOMAIN_RULES.md) | `MinorMoney` representation, double-entry transaction semantics, credit card statement cycles, installments, multi-currency valuation, predictive intelligence, and demo mode sandbox rules. |
-| [System Architecture & Database Schema](02_ARCHITECTURE_AND_SCHEMA.md) | Package boundaries, manual DI, Room v6 schema & migrations (`MIGRATION_1_2`–`MIGRATION_5_6`), domain calculators, and zero-allocation Compose Canvas charts. |
-| [UI/UX & Material 3 Design System](03_UI_DESIGN_SYSTEM.md) | Theme modes, 12 accent palettes, semantic financial colors, typography/card standards, and 4-tab navigation hierarchy. |
-| [Shared Domain Models & Repository Contracts](04_SHARED_CONTRACTS.md) | Core domain models, enums, repository interfaces, and UI state contracts. |
+| [Accounting & Domain Rules](01_ACCOUNTING_AND_DOMAIN_RULES.md) | `MinorMoney` representation, double-entry transaction semantics, credit card statement cycles, installments, multi-cadence rollover budgets, multi-currency valuation, predictive intelligence, and demo mode sandbox rules. |
+| [System Architecture & Database Schema](02_ARCHITECTURE_AND_SCHEMA.md) | Package boundaries, manual DI, Room v6 schema & migrations (`MIGRATION_1_2`–`MIGRATION_5_6`), 27 domain calculators, backup/SAF crypto engines, and zero-allocation Compose Canvas charts. |
+| [UI/UX & Material 3 Design System](03_UI_DESIGN_SYSTEM.md) | Theme modes, 12 accent palettes, semantic financial colors, Material Symbols Rounded, M3 Expressive controls, Glance widgets, and adaptive navigation (`NavigationBar` / `NavigationRail`). |
+| [Shared Domain Models & Repository Contracts](04_SHARED_CONTRACTS.md) | Core domain models, enums, repository interfaces, and extracted UI state contracts. |
 
 ## Running Tests
 
 ```bash
+./gradlew spotlessCheck
 ./gradlew testDebugUnitTest
 ```
+
+Backed by **69 test files/suites (764 tests)** under `app/src/test/java/com/folioledger/app/`.

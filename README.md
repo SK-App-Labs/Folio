@@ -98,10 +98,11 @@ Most finance apps scrape your SMS inbox, sync your spending to remote servers, o
 | **Credit Cards Cockpit** | Separates *Statement Due* vs. *Unbilled Spend*, 30% bureau utilization gauges, Smart Swipe grace-period advisor, EMI installments, and 1-tap `CC_SETTLEMENT` without double-counting expenses. |
 | **Multi-Cadence & Rollover Budgets** | Weekly, Bi-Weekly, Monthly, Quarterly, Annual, and Custom Trip/Event budgets with zero-drift immutable ledger rollover replay and pacing needles. |
 | **Forward-Looking Intelligence** | True *Safe-to-Spend* cash (ring-fencing card debt & 14-day recurring bills), Overdraft Shortfall Radar, Net Worth Velocity, Emergency Runway, and Wealth Vaults. |
-| **Fast Entry & Widgets** | Live math keypad (`+ − × ÷`), deterministic payee autofill, 1-to-N splits, refunds, Jetpack Glance home-screen widgets (with 1-tap privacy mask), and Android Quick Settings tile. |
+| **Fast Entry & Widgets** | Live math keypad (`+ − × ÷`), deterministic payee autofill, 1-to-N splits, refunds, Jetpack Glance home-screen widgets (with 1-tap privacy mask & generated previews), and Android Quick Settings tile. |
 | **14-App Offline Migration** | Zero-server CSV migration presets for Ivy Wallet, Cashew, Money Manager, Wallet by BudgetBakers, Money Lover, YNAB, Mint, Spendee, Monefy, 1Money, Bluecoins, Financisto, and more. |
-| **Portable Ownership** | On-device Skia vector PDF passbooks & annual tax statements, rolling automatic local ZIP backups, formula-safe CSV exports, and 170+ currencies with offline FX rates. |
-| **Calm Personalization** | 6 theme modes (System, Light, Sepia, Slate Gray, Dark, AMOLED Black), 12 accent palettes, 4 icon packs, 13 languages (Android 13+ Per-App Language), and Biometric App Lock. |
+| **Encrypted & Portable Ownership** | On-device Skia vector PDF passbooks & annual tax statements, AES-256-GCM encrypted `.folio` backups, zero-permission SAF external folder auto-mirror, rolling local ZIP backups, formula-safe CSV exports, and 170+ currencies. |
+| **Smart Local Reminders** | Opt-in on-device WorkManager due-bill alerts (`DueRemindersWorker`) and customizable daily transaction log reminders with 1-tap notification snooze. |
+| **Calm Personalization** | 6 theme modes (System, Light, Sepia, Slate Gray, Dark, AMOLED Black), 12 accent palettes, 4 icon packs, Material Symbols Rounded chrome icons, optional Hide Primary Currency Symbol mode, 13 languages, Biometric App Lock, and responsive large-screen `NavigationRail`. |
 
 ---
 
@@ -122,7 +123,8 @@ You can independently verify the installed APK on any device:
 adb shell dumpsys package com.skal.folio | grep permission
 ```
 
-- **Local-only storage:** Room SQLite (`folio_ledger.db`) + Jetpack Preferences DataStore.
+- **In-App Runtime Verification:** Open *Settings → Security & Privacy* to view the live **Zero-Network Verification Card** (`ZeroNetworkAuditEvaluator`), which audits runtime `PackageManager` permissions on-device. Voluntary Tip Jar billing interacts exclusively with Google Play Services via local Android IPC Binder (`com.android.vending.BILLING`).
+- **Local-only storage:** Room SQLite (`folio_ledger.db`) + Jetpack Preferences DataStore + optional AndroidKeyStore-backed encrypted SAF folder mirroring.
 - **Zero cloud auto-sync:** Cloud backup of databases, preferences, and local exports is explicitly excluded in `backup_rules.xml` and `data_extraction_rules.xml`.
 - **Privacy Policy:** [Read our full Privacy Policy](https://sites.google.com/view/folio-ledger-privacy/home).
 
@@ -141,10 +143,10 @@ Folio is written 100% in Kotlin with Jetpack Compose and Material 3, using manua
 
 ### Tech Stack
 
-- **UI:** Jetpack Compose (BOM `2026.02.01`), Material 3, Jetpack Glance (`1.1.1`), SplashScreen API
-- **Persistence:** Room SQLite (`2.8.5`) with KSP, Preferences DataStore (`1.1.3`)
-- **Background & Security:** WorkManager (`2.10.0`) local reminders, AndroidX Biometric (`1.1.0`)
-- **Toolchain:** Kotlin `2.2.10`, AGP `9.5.0`, Compile/Target SDK `37`, Min SDK `29` (Android 10+), Spotless + ktlint
+- **UI:** Jetpack Compose (BOM `2026.11.01`), Material 3 Expressive (`material3-adaptive-navigation-suite`), Jetpack Glance (`1.2.0`), SplashScreen API (`1.2.0`)
+- **Persistence:** Room SQLite (`2.8.5`) with KSP (`2.3.6`), Preferences DataStore (`1.2.1`)
+- **Background & Security:** WorkManager (`2.11.1`) local reminders & SAF backup mirroring, AndroidX Biometric (`1.1.0`), AES-256-GCM `.folio` encryption (`AndroidKeyStore` + `PBKDF2WithHmacSHA256`)
+- **Toolchain:** Kotlin `2.2.10`, AGP `9.5.0`, Compile SDK `37.1` (`compileSdk = 37`, `compileSdkMinor = 1`), Target SDK `37`, Min SDK `29` (Android 10+), Spotless (`8.10.2`) + ktlint
 
 ### Deep-Dive Documentation
 
@@ -162,8 +164,8 @@ Folio is written 100% in Kotlin with Jetpack Compose and Material 3, using manua
 ### Prerequisites
 
 - Android Studio (latest Canary/Stable supporting AGP 9.5.0 & Gradle 9.6.0)
-- JDK 17+
-- Android SDK 37
+- JDK 17+ (CI runs Temurin JDK 25; source/target compatibility is `JavaVersion.VERSION_17`)
+- Android SDK 37 (`compileSdkMinor = 1`)
 
 ### Clone, Test & Run
 

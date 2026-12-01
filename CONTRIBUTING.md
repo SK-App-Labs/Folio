@@ -26,7 +26,7 @@ Run these checks locally before opening a pull request:
 ./gradlew assembleDebug
 ```
 
-> **Note:** `keystore.properties` is not required for local builds—Gradle automatically falls back to debug signing when it is absent locally.
+> **Note:** `keystore.properties` is not required for local builds—Gradle automatically falls back to debug signing when it is absent locally. CI runs on Temurin JDK 25 (`JavaVersion.VERSION_17` source/target compatibility).
 
 ---
 

@@ -24,7 +24,9 @@
       10. **Ruby Crimson** (`#E11D48`)
       11. **Saffron Amber** (`#D97706`)
       12. **Monochrome Slate** (`#475569`)
-- **Cold Start & Splash Screen:** Integrates AndroidX `core-splashscreen` (`Theme.Folio.Starting`) with data-sync splash hold and 380ms morph-to-header exit animation.
+- **Cold Start & Splash Screen:** Integrates AndroidX `core-splashscreen` (`1.2.0`, `Theme.Folio.Starting`) with data-sync splash hold, defensive `iconView` null guards, and a `240ms` fade + subtle `1.05x` icon scale exit animation followed by post-exit system bar synchronization.
+- **Material Symbols Rounded & M3 Expressive Controls:** Uses `FolioChromeIcons` (46 Material Symbols Rounded vectors with distinct outlined/filled navigation states and RTL `autoMirror`) alongside Material 3 `1.5.0` Expressive connected `ToggleButton` groups (`ButtonGroupDefaults.ConnectedSpaceBetween`).
+- **Warm-Lock Privacy & Contrast:** WCAG 2.1 AA (`>= 4.5:1`) contrast across all themes (including Sepia) and `LocalIsAppLocked` composition gating suppressing child `Dialog`/`ModalBottomSheet` windows when locked.
 
 ## 2. Semantic Financial Colors (Consistent Across All Screens)
 - **Income / Asset Positive:** Emerald (`#10B981` Dark / `#059669` Light)
@@ -40,14 +42,15 @@
 - **Tabular Numbers:** Every currency amount component (`MoneyText`) applies `fontFeatureSettings = "tnum"` so digits align vertically and never jitter during animations.
 - **Category Typography Standard:** Parent titles = `titleMedium` (16sp Bold); Subcategory counts = `bodySmall` (12sp); Subcategory items = `bodyLarge` (15sp–16sp SemiBold); Subcategory icon badges = `32.dp`.
 - **Accordion Chevron Rule:** 16.dp IconButton (`ExpandMore`/`ExpandLess`) is rendered on ALL main category cards (including empty ones) to reveal subcategories or the `+ Add Subcategory under [Parent]` button with empty state guidance.
-- **Edge-to-Edge Navigation Bar Insets:** Avoids double window insets padding between the bottom bar and list viewports, guaranteeing uniform, comfortable bottom list clearance across all devices.
+- **Edge-to-Edge Navigation Bar Insets:** Preserves single `WindowInsets.navigationBars.only(WindowInsetsSides.Bottom)` padding inside `FolioMainShell` and `96.dp` bottom list clearance across all 6 ledger sub-tabs so right-aligned amounts clear the resting squircle FAB cleanly.
 
-## 4. **Navigation Architecture (4 Primary Bottom Tabs + Scoped FAB)**
+## 4. **Adaptive Navigation Architecture (4 Tabs, NavigationRail & Squircle FAB)**
+- **Responsive Shell (`NavigationSuiteScaffold`):** Switches dynamically between Bottom `NavigationBar` (`< 600dp`) and Left `NavigationRail` (`>= 600dp`) on tablets, foldables, and large windows.
 1. **Tab 1: `Trans.` (Ledger Home)**
     - Top Period Selector (`PeriodSelectorHeader`) (`< Oct 2026 >`) + Search, Filter, and Bookmark (`★`) icons.
     - Three-Column Summary Banner (`ThreeColumnSummaryBanner`) displaying period income, expense, and net cashflow.
     - Express Onboarding Banner (`DemoModeActiveTopBanner`) when active with 1-tap restore / start fresh CTAs.
-    - Decomposed into 5 domain sub-tab files in `ui/ledger/subtabs/`:
+    - Decomposed into 6 domain sub-tab files in `ui/ledger/subtabs/`:
       - `DailyLedgerSubTab.kt`: Sticky daily date headers with scroll-fading daily totals and empty state demo launcher.
       - `CalendarLedgerSubTab.kt`: Full-month grid displaying daily cashflows, compact bidirectional transfer badges (`⇄`), and day selection cards.
       - `WeeklyLedgerSubTab.kt`: ISO week grouping cards with period totals.
@@ -80,15 +83,17 @@
     - **Strict Ledger Safety Deletion Rule**: Accounts with 0 transactions can be permanently deleted after confirmation. Accounts with 1+ linked transactions cannot be deleted to protect historical reports, guiding the user to **Archive Account** instead.
     - **Decluttered Account Passbook Sheet (`AccountPassbookBottomSheet`)**: Header uncluttered by moving `Edit Account` to the Quick Action Bar (`Add Tx` | `Settle Bill` | `Edit Account`). Removed repeated `"Day End Bal:"` label prefix from day-grouped transaction section headers.
 4. **Tab 4: `Settings` (Configuration & Data)**
-    - Modularized into `com.folioledger.app.ui.settings.sheets` package (`AppearanceBottomSheet`, `RegionalFormatBottomSheet`, `DataAndBackupBottomSheet`, `CategoryManagerBottomSheet`, `TagsAndBookmarksBottomSheet`, `AutoBackupBottomSheet`, `TransferAndManualBackupBottomSheet`, `SpreadsheetsBottomSheet`, `SecondaryCurrenciesBottomSheet`, `PdfStatementExportBottomSheet`).
-    - 4 Grouped Cards (`ORGANIZATION & TAXONOMY`, `APPEARANCE & SECURITY`, `DATA & BACKUPS`, `HELP & COMMUNITY`).
-    - Express Onboarding Sheet (`WelcomeExpressBottomSheet` with currency, number grouping, and interactive demo mode launcher).
-    - Currency & Number Formatting Sheet (`RegionalFormatBottomSheet` with 1-line `Standard` vs `Indian` grouping, real-time currency search bar, popular currency chips, and full-width currency cards).
-    - Secondary Currencies & Exchange Rates (`SecondaryCurrenciesBottomSheet` with active rate editing and 170+ currency picker).
-    - PDF Account Statement & Tax Reports (`PdfStatementExportBottomSheet` with universal tax schedule and branded passbook exports).
-    - Automated Backup Engine (`AutoBackupBottomSheet` with 30-day tiered retention and local/SAF dual restore).
-    - Category & Subcategory Manager (`CategoryManagerBottomSheet` with scaled typography and always-present chevrons).
-    - Unified Tags & Bookmarks (`TagsAndBookmarksBottomSheet` with `#Tags` and `Bookmarks ★` tabs).
-    - Appearance & Theme Sheet (`AppearanceBottomSheet` with Live Theme & Accent Preview card, 6 visual theme mode cards, and guaranteed 6x2 accent swatch grid).
-- **Floating Action Button (`+`):** Scoped strictly to the `TRANSACTIONS` tab (`FolioMainTab.TRANSACTIONS`) using `AnimatedVisibility`. Completely unblocks the bottom-right corner of the `Stats`, `Accounts`, and `Settings` tabs. Opens `TransactionEntrySheet` with calculator keypad, mode tabs, Splits, Bookmarks, and `CategoryPickerBottomSheet`.
+    - Modularized into `com.folioledger.app.ui.settings.sheets` (`AppearanceBottomSheet`, `AppLanguageBottomSheet`, `AutoBackupBottomSheet`, `CategoryManagerBottomSheet`, `DailyLogReminderBottomSheet`, `DataAndBackupBottomSheet`, `DueRemindersScheduleBottomSheet`, `FeedbackBottomSheet`, `IconPackBottomSheet`, `MigrateFromAppBottomSheet`, `PdfReportsBottomSheet`, `PrivacyPolicyBottomSheet`, `RecurringManagerBottomSheet`, `RegionalFormatBottomSheet`, `SecondaryCurrenciesBottomSheet`, `SpreadsheetsBottomSheet`, `TagsAndBookmarksBottomSheet`, `TipJarBottomSheet`, `TransferAndManualBackupBottomSheet`, `UserGuideBottomSheet`).
+    - Reorganized into **8 focused Material 3 section cards** (`Ledger & Accounting`, `Categories & Commitments`, `Appearance & Language`, `Reminders & Notifications`, `Security & Privacy`, `Backups & Data Export`, `Help, Sandbox & About`, and error-accented `Danger Zone`) plus a conditional top-of-screen `SettingsStatusBanner` for Demo Mode or SAF Auto-Mirror recovery.
+    - **Security & Zero-Network Proof (`ZeroNetworkVerificationCard`):** Live runtime `PackageManager` audit card inside *Security & Privacy* verifying zero `INTERNET` / `ACCESS_NETWORK_STATE` permissions with 1-tap *Verify in Android App Settings*.
+    - **Express Onboarding Sheet (`WelcomeExpressBottomSheet`):** Currency discovery, number grouping (`Standard` vs `Indian`), and interactive demo mode launcher.
+    - **Currency & Number Formatting Sheet (`RegionalFormatBottomSheet`):** `Standard` vs `Indian` grouping toggle, real-time currency search, FX rebasing prompt, and opt-in **Hide Primary Currency Symbol** (`CurrencyDisplayPolicy`) toggle.
+    - **Secondary Currencies & Exchange Rates (`SecondaryCurrenciesBottomSheet`):** Active rate editing and 170+ currency picker.
+    - **PDF Reports, Spreadsheets & Competitor Migration (`PdfReportsBottomSheet`, `SpreadsheetsBottomSheet`, `MigrateFromAppBottomSheet`):** Vector tax/passbook PDFs, CSV import/export, and 14-app offline competitor migration presets.
+    - **Automated Backup & SAF Auto-Mirror (`AutoBackupBottomSheet`):** Rolling session backups (`10 Sessions` / `30 Days` / `90 Days`), AES-256-GCM encrypted `.folio` exports, and zero-permission SAF folder auto-mirroring.
+    - **Categories, Recurring Rules & Tags/Bookmarks (`CategoryManagerBottomSheet`, `RecurringManagerBottomSheet`, `TagsAndBookmarksBottomSheet`):** Category management with header subcategory toggle, recurring rules & overdue resume controls, `#Tags`, and `Bookmarks ★`.
+    - **Notifications (`DailyLogReminderBottomSheet`, `DueRemindersScheduleBottomSheet`):** Customizable daily transaction log reminder + weekday bitmask & snooze presets, plus consolidated card/bill lead-day settings.
+    - **Appearance, Languages & Support (`AppearanceBottomSheet`, `AppLanguageBottomSheet`, `IconPackBottomSheet`, `TipJarBottomSheet`, `PrivacyPolicyBottomSheet`, `UserGuideBottomSheet`):** Live theme preview across 6 modes & 12 accent palettes, 13-locale Per-App Language selector, 4 icon packs, live-priced Play Billing Tip Jar, and in-app Privacy Policy & Guide sheets.
+- **Floating Action Button (`+`):** Scoped strictly to `FolioMainTab.TRANSACTIONS` via `AnimatedVisibility`, styled as a `64.dp` M3 squircle (`18.dp` corners, `30.dp` `+` icon) driven by `FabScrollVisibilityController` (`24.dp` hide / `12.dp` reveal hysteresis) to open `TransactionEntrySheet`.
+- **Home Screen Widgets & Quick Settings Tile (`ui/widget/`):** Jetpack Glance `1.2.0` **Quick-Add Strip** (`4×1` & `4×2` with top bookmark presets) and **Safe-to-Spend** (`2×2` & `4×2` with 1-tap privacy mask & generated picker previews), plus `FolioQuickAddTileService` in Android's Quick Settings shade.
 

@@ -65,9 +65,9 @@ When a purchase of `totalAmountMinor` is split across $N$ monthly installments (
 - **Invariant:** $\sum_{k=1}^{N} \text{Installment}_k = \text{totalAmountMinor}$ (zero rounding loss).
 
 ## 5. Linked Debit Card Mechanics
-A `DEBIT_CARD` account requires a non-null `parentAccountId` pointing to a `BANK_ACCOUNT`:
-- Recording an `EXPENSE` or `REFUND` on the Debit Card directly adjusts the parent `BANK_ACCOUNT` balance.
-- On the Accounts screen, the Debit Card displays its own **Current Period Spend Total** (which resets each financial month), while the actual cash balance lives on the parent Bank Account.
+A `DEBIT_CARD` account requires a non-null `parentAccountId` pointing to a same-currency `BANK_ACCOUNT`, `SAVINGS`, or `OVERDRAFT` account:
+- Recording an `EXPENSE` or `REFUND` on the Debit Card directly adjusts the parent account balance.
+- On the Accounts screen, the Debit Card displays its own **Current Period Spend Total** (which resets each financial month), while the actual cash balance lives on the parent account.
 
 ## 6. Split Transactions
 When `isSplit == true` on an `EXPENSE` or `INCOME` transaction:
@@ -82,9 +82,8 @@ When `isSplit == true` on an `EXPENSE` or `INCOME` transaction:
     - When enabled, the previous financial period's net cashflow ($\text{Income} - \text{Expense}$) is displayed as a distinct **"Carry-Over Balance"** line item in the Summary view without polluting current-month Category Income or Category Expense charts.
 
 ## 8. Secondary Currencies & Deterministic Conversion Rules
-- **Manual Exchange Rate Storage:** Secondary currencies are stored as key-value pairs in Android DataStore (`secondaryCurrencies: Map<String, Double>`), mapping ISO 4217 currency code to units of primary currency (e.g. `"USD": 85.0`).
-- **Precision Preservation:** Converted minor money calculations account for differing decimal scales between currencies:
-  $$\text{ConvertedMinor} = \left\lfloor \frac{\text{amountMinor}}{10^{\text{sourceDecimals}}} \times \text{rate} \times 10^{\text{targetDecimals}} + 0.5 \right\rfloor$$
+- **Manual Exchange Rate Storage:** Secondary currencies are stored in Android DataStore as `secondaryCurrencies: List<SecondaryCurrency>` (`code: String`, `exchangeRateToPrimary: Double`), mapping ISO 4217 currency code to units of primary currency (e.g. `"USD"` → `85.0`).
+- **Precision Preservation:** Converted minor money calculations (`MoneyFormatterAndCalculator.convertMinorMoney` and `convertBetweenCurrenciesMinor`) use `BigDecimal` arithmetic with `RoundingMode.HALF_UP` across source/target decimal scales, preventing binary floating-point drift and two-hop reciprocal rounding error.
 - **Unified Valuation:** All multi-account aggregations (Net Worth header, Stats Donut, Budget Progress, Payee rankings, and Tag aggregations) evaluate foreign accounts through their manual exchange rate, eliminating distorted 1:1 cross-currency additions.
 
 ## 9. Credit Card Cockpit & Bureau Utilization Dynamics
@@ -104,7 +103,7 @@ When `isSplit == true` on an `EXPENSE` or `INCOME` transaction:
   - `SETTLED`: All statement dues and unbilled balances are zero. Triggers celebratory emerald milestone card.
 
 ## 10. Predictive Financial Intelligence Suite
-Pure-calculation functions reside in `StatsPredictiveCalculations.kt` running asynchronously on `Dispatchers.Default`:
+Pure-calculation functions reside in domain calculators under `domain/util/` (`NetWorthPredictiveCalculator.kt`, `MerchantAndTagAnalyticsCalculator.kt`, `SafeToSpendCalculator.kt`, `CreditCardCockpitCalculator.kt`), exposed via the `StatsPredictiveCalculations.kt` facade and executed asynchronously on `Dispatchers.Default`:
 
 ### 10.1 Net Worth Velocity & Emergency Runway
 - **Net Worth Velocity:** Compares current net worth with trailing periods:
@@ -146,4 +145,11 @@ Pure-calculation functions reside in `StatsPredictiveCalculations.kt` running as
 - **Atomic Real Data Stashing**: Before seeding demo data, existing user data is atomically backed up to `filesDir/demo_stash/pre_demo_real_ledger.zip` (with legacy fallback to `noBackupFilesDir/demo_stash`) via a `.tmp` file swap. `backup_rules.xml` and `data_extraction_rules.xml` strictly exclude `demo_stash` from cloud backups.
 - **Strict Reverse-Topological Clearing**: Table resets occur in strict reverse dependency order (`transaction_tags` $\rightarrow$ `transaction_splits` $\rightarrow$ `transactions` $\rightarrow$ `bookmarks` $\rightarrow$ `budgets` $\rightarrow$ `recurring_rules` $\rightarrow$ `installment_plans` $\rightarrow$ `accounts` $\rightarrow$ `categories`) ensuring zero foreign-key constraint violations and zero Room schema migrations.
 - **Backup Engine Safeguard**: `AutoBackupManager` is paused while demo mode is active to prevent demo data from contaminating rolling session backups.
+
+## 12. Multi-Cadence & Rollover Budgets (`BudgetWindowAndRolloverCalculator`)
+- **Supported Cadences (`BudgetPeriodType`):** `WEEKLY`, `BI_WEEKLY` (14-day anchor cycle), `MONTHLY` (respecting `monthStartDay`), `QUARTERLY` (aligned with financial year start month), `ANNUAL`, and `CUSTOM` (fixed `startDateEpochDay..endDateEpochDay` trip/event caps).
+- **Immutable Ledger Rollover Replay:** When `rolloverEnabled == true` on recurring cadences, `BudgetWindowAndRolloverCalculator` replays completed prior windows from `startDateEpochDay` using `Long` minor units exclusively (zero mutable virtual envelopes):
+  $$\text{EffectiveLimit} = \text{baseLimitAmount} + \text{rolloverAmount}$$
+  When `rolloverIncludeDeficit == false`, negative carryover is clamped at `0L`; otherwise surplus and deficit both carry forward across windows with cadence-aware bounded lookback ($O(1)$ query span).
+- **Primary Currency Symbol Display (`CurrencyDisplayPolicy`):** When `hidePrimaryCurrencySymbol == true`, formatted primary currency amounts omit the currency symbol (`$`, `₹`, `€`) in the app UI and Glance widgets while preserving explicit currency codes/symbols for foreign currencies and PDF statements.
 
